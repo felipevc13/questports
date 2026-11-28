@@ -3017,6 +3017,60 @@ export const PORT_PACKAGE_CONFIGS: Record<string, PortPackageConfig> = {
       description: 'CUE with all BIN tracks, or a CHD with Rage Racer in its name. Use the in-app setup panel.'
     }]
   },
+  'scp-containment-breach-vr': {
+    slug: 'scp-containment-breach-vr',
+    packageName: 'org.scpcb.questvr',
+    installType: 'direct_apk',
+    workflowType: 'direct',
+    criticalFiles: [],
+    fileGuidance: 'The release APK bundles the free original game files. Install the APK and launch.',
+    sourceStoreName: 'Other'
+  },
+  'warioware-twisted-vr': {
+    slug: 'warioware-twisted-vr',
+    packageName: 'com.wariowaretwistedrecomp.quest',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: [],
+    fileGuidance: 'Put your WarioWare: Twisted! (USA) GBA ROM on the headset, for example in Download, then pick it with Select ROM on first launch. No GBA BIOS is needed.',
+    sourceStoreName: 'Other',
+    targetPath: '/sdcard/Download/',
+    folders: [{
+      id: 'warioware_twisted_rom', name: 'WarioWare: Twisted! ROM', folderName: 'Download',
+      targetPath: '/sdcard/Download/', required: true, acceptance: 'confirm',
+      description: 'WarioWare - Twisted! (USA) .gba ROM. Select it in the app on first launch.'
+    }]
+  },
+  'bully-vr': {
+    slug: 'bully-vr',
+    packageName: 'org.dolphinemu.dolphinemu.quest.bully.recover2',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: [],
+    fileGuidance: 'Put your own US Wii disc image of Bully: Scholarship Edition (RB7E54) in a folder named "Bully VR", then add that folder with Add Games in the app.',
+    sourceStoreName: 'Nintendo Wii Disc',
+    targetPath: '/sdcard/Bully VR/',
+    folders: [{
+      id: 'bully_disc', name: 'Bully: Scholarship Edition disc', folderName: 'Bully VR',
+      targetPath: '/sdcard/Bully VR/', required: true, acceptance: 'confirm',
+      description: 'US Wii disc image (RB7E54). Add the folder with Add Games / Add folder in the app.'
+    }]
+  },
+  'vtmb-resource-vr': {
+    slug: 'vtmb-resource-vr',
+    packageName: 'diy.resource.vtmb.vulkan',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: [],
+    fileGuidance: 'Launch the app once and allow file access so it creates /sdcard/vtmb. Then copy your Steam or GOG Vampire folder and the Unofficial Patch pack into /sdcard/vtmb.',
+    sourceStoreName: 'Steam',
+    targetPath: '/sdcard/vtmb/',
+    folders: [{
+      id: 'vtmb_files', name: 'Bloodlines game files and patch', folderName: 'vtmb',
+      targetPath: '/sdcard/vtmb/', required: true, acceptance: 'confirm',
+      description: 'Vampire/ (with pack000.vpk), Unofficial_Patch/, credits/ and pack.json from the release pack.'
+    }]
+  },
   'wario-land-4-vr': {
     slug: 'wario-land-4-vr',
     packageName: 'com.wl4recomp.quest',
