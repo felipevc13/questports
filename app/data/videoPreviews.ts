@@ -34,6 +34,9 @@ export function parseSeconds(val: string | number | undefined | null, fallback =
  */
 export const AVAILABLE_VIDEO_PREVIEWS: string[] = [
   'age-of-joy',
+  'silent-hill-3-vr',
+  'ridge-racer-v-vr',
+  'jak-and-daxter-vr',
   'arx-libertatis-vr',
   'astroquest',
   'avp-vr',
@@ -768,5 +771,17 @@ export const GAME_VIDEO_PREVIEWS: Record<string, PreviewConfig> = {
 
   // virtuatennis3-vr
   'virtuatennis3-vr': { start: '0:12', end: '0:22' },
-  'HLOx7s2JFiw': { start: '0:12', end: '0:22' }
+  'HLOx7s2JFiw': { start: '0:12', end: '0:22' },
+
+  // silent-hill-3-vr (Quest 3 standalone recording, NotAGameAddict)
+  'silent-hill-3-vr': { start: '10:52', end: '11:07' },
+  'wUZACFik0WU': { start: '10:52', end: '11:07' },
+
+  // ridge-racer-v-vr (original PS2 game footage; no Quest recording found)
+  'ridge-racer-v-vr': { start: '16:37', end: '16:52' },
+  'KTl4OT7fQ9A': { start: '16:37', end: '16:52' },
+
+  // jak-and-daxter-vr (PC VR recording of the VR mod, NotAGameAddict; no Quest recording found)
+  'jak-and-daxter-vr': { start: '2:50', end: '3:05' },
+  'VrQJMi8Qhk8': { start: '2:50', end: '3:05' }
 }

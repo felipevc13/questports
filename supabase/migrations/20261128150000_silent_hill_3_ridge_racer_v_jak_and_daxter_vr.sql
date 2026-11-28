@@ -3,8 +3,12 @@
 -- Silent Hill 3: package dev.sh3quest.vr, Ridge Racer V: package com.bilko.rr5vr, Jak and Daxter: package
 -- dev.jakquest.vr, all read from the latest release APKs with scripts/verify-apk-packages.mjs.
 -- All need the player's own game files (no game data in the APK). Jak and Daxter's headset launcher builds
--- each game from the player's .iso on the device (README, docs/BUILDING.md). No cover or video yet:
--- cover_image_url and youtube_video_id stay null until media and rights are reviewed.
+-- each game from the player's .iso on the device (README, docs/BUILDING.md).
+--
+-- Covers: SteamGridDB 920x430 capsules in public/covers (SGDB grids 556688, 598773, 364340).
+-- Videos: Silent Hill 3 is a Quest 3 standalone recording (NotAGameAddict); Jak and Daxter is a PC VR
+-- recording of the VR mod (NotAGameAddict); Ridge Racer V is 2D footage of the original PS2 game
+-- (no Quest recording found). Upload covers and previews to questports-media before the site deploy.
 --
 -- Apply manually in the Supabase SQL editor after merge.
 -- Do not run this from CI or against production from the agent.
@@ -25,8 +29,8 @@ insert into public.ports (
   'Silent Hill 3 in standalone Quest VR, running your own PC copy of the game. Unofficial fan port, testers wanted.',
   'decompilation',
   'playable_beta',
-  null,
-  null,
+  'https://questports-media.questports.workers.dev/covers/silent-hill-3-vr.png',
+  'wUZACFik0WU',
   array['Quest 2', 'Quest 3', 'Quest 3S', 'Quest Pro'],
   array['Seated', 'Standing'],
   true,
@@ -72,8 +76,8 @@ Use the launcher's "Save a report to Download" option and attach the logs to a G
   'Ridge Racer V on Quest 3 on a big curved 3D screen, with a head-tracked VR view once the race starts. Built from your own disc image.',
   'decompilation',
   'playable_beta',
-  null,
-  null,
+  'https://questports-media.questports.workers.dev/covers/ridge-racer-v-vr.jpg',
+  'KTl4OT7fQ9A',
   array['Quest 3'],
   array['Seated'],
   false,
@@ -124,8 +128,8 @@ The full controller map is in the [project page](https://portroyale.online/ridge
   'The Jak and Daxter trilogy (PS2) in standalone Quest VR, running natively through OpenGOAL. Unofficial test release; built from your own disc images.',
   'decompilation',
   'playable_beta',
-  null,
-  null,
+  'https://questports-media.questports.workers.dev/covers/jak-and-daxter-vr.jpg',
+  'VrQJMi8Qhk8',
   array['Quest 2', 'Quest 3', 'Quest 3S'],
   array['Seated', 'Standing'],
   true,
