@@ -83,7 +83,18 @@ node scripts/verify-apk-packages.mjs <scratchpad>/ports.json
 
 ## 7. mockPorts.ts
 
-Leave it alone unless the row is complete. For every row, `tests/ports-game-by-game.test.ts` requires a cover, a YouTube id, a package config with `workflowType`, a folder that starts with `/sdcard/` (or `N/A`), and a total of exactly 100. The recent ports (BioShock, Futurama, Silent Hill VR, the three above) live only in Supabase.
+Every new port also gets a row in `app/data/mockPorts.ts`, with the same values as the migration (lote 7 and PR #175 both did this). For every row, `tests/ports-game-by-game.test.ts` requires:
+
+- a cover;
+- a YouTube id;
+- a package config with `workflowType`;
+- a folder that starts with `/sdcard/`, or a value that starts with `N/A (...)` when the app picks the folder itself (for example `N/A (the launcher imports your .iso and builds the game on the headset)`). Put the same value in the migration.
+
+Also:
+
+- Bump the `INITIAL_PORTS.length` count in `tests/ports-game-by-game.test.ts` and `tests/expansions.test.ts`.
+- Some ids are `'100'` and some are `"101"`, so check both quote styles before picking the next number, or you will duplicate an id.
+- Generate the row from the migration rather than retyping it, so the guide text stays identical.
 
 ## 8. Check and open the PR
 

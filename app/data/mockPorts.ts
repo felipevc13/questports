@@ -5558,5 +5558,323 @@ Pull the repository and run the same script again. Settings and saves on the hea
 
 The settings panel switches between Classic and VR, and sets camera height, replays, sky, anti-aliasing, texture filtering, shadows, display rate and resolution per eye. It starts with settings tuned on a Quest 3; lower them on a Quest 3S or Pro if the frame rate drops. Progress saving is on by default (experimental).`,
     troubleshooting_notes: "Experimental; needs a Mac or Windows PC to build, and your own Virtua Tennis 3 arcade folder (disk0 with vt3_Lindbergh/, shader/ and lib/libCg.so). No APK is distributed. The game files the app reads are copied to /sdcard/VirtuaTennis3/. A dump that requires the cabinet's security dongle check stops at start-up with 'Game Program Not Found'. Damaged player .efo models crash tournaments; replace them from a complete Rev. A or Rev. C copy. Lower the picture settings on a Quest 3S or Pro."
+  },
+  {
+    id: "101",
+    slug: "bioshock-infinite-quest",
+    title: "BioShock Infinite Quest",
+    developer: "egomortal",
+    developer_url: "https://github.com/egomortal",
+    short_description: "BioShock Infinite running natively on Quest 3 in stereo VR: the Windows game is recompiled to ARM64, no PC streaming. A Windows installer converts your own Steam copy and sends it to the headset over USB.",
+    category: 'decompilation',
+    status: 'in_development',
+    cover_image_url: '/covers/bioshock-infinite-quest.png',
+    youtube_video_id: 'RcO4hM7w4bY',
+    supported_hardware: ["Quest 3"],
+    locomotion_types: ["Smooth Locomotion", "Seated", "Standing"],
+    has_6dof_controls: true,
+    internal_storage_path: "/sdcard/Android/data/com.bsiquest.game/",
+    base_game_url: "https://store.steampowered.com/app/8870/",
+    base_game_store: "Steam",
+    port_download_url: "https://github.com/egomortal/bsi-quest/releases/download/b142/BSI-Quest-Installer.zip",
+    port_download_source: "GitHub Release ZIP",
+    github_url: "https://github.com/egomortal/bsi-quest",
+    latest_version: "b142",
+    last_github_update: "2026-11-10T21:03:15Z",
+    featured: false,
+    installation_guide: `### Overview
+**BSI-Quest** is an unofficial project that runs *BioShock Infinite* natively on Meta Quest 3, in stereo VR or flat. The Windows game's x86 code is statically recompiled to ARM64 and runs on the project's own runtime (DXVK plus the Turnip Vulkan driver). Nothing is streamed from a PC while you play.
+
+**Install type: Windows installer plus your own Steam copy.** The APK holds only translated program code. The installer copies the game data from your PC to the headset over USB. The project ships no game files and has no DRM bypass.
+
+> [!WARNING]
+> **Early build (b142).** Quest 3 only. The installer checks for the exact Steam build of \`BioShockInfinite.exe\` and refuses other builds. GOG and Epic copies are not supported yet.
+
+---
+
+### What you need
+1. **Meta Quest 3** with Developer Mode on.
+2. A **Windows PC** and a USB cable.
+3. **BioShock Infinite installed from Steam.**
+
+---
+
+### Step-by-step installation
+1. Install BioShock Infinite from Steam on the PC.
+2. Connect the Quest by USB and accept the USB debugging prompt in the headset.
+3. Download \`BSI-Quest-Installer.zip\` from the latest (stable) GitHub release and unzip it.
+4. Double-click \`Install.bat\`. Choose install (or optimized settings), VR or Flat, and whether to include the DLC.
+5. If the installer cannot find the game, drag the BioShock Infinite game folder onto \`Install.bat\`.
+6. On the headset open **Library → Unknown Sources → BioShock Infinite**.
+
+\`Switch-Mode.bat\` switches between VR and Flat later, and \`Uninstall.bat\` removes the app. The release also attaches \`bsi-quest.apk\` and \`vulkan.ad07xx.so\` for the manual route described in the README.
+
+---
+
+### Folders on the Quest
+- \`/sdcard/Android/data/com.bsiquest.game/\`: game data copied by the installer.
+- \`/sdcard/BSI/\`: settings, the Vulkan driver and saves (\`/sdcard/BSI/user\`).
+- \`/sdcard/BSI/BioShock Infinite/\`: fallback game location if the app folder cannot be used.
+- \`/sdcard/BSI/grip.txt\` and \`/sdcard/BSI/vr_aim.txt\`: optional control settings.`,
+    troubleshooting_notes: "Quest 3 only; early build. Needs a Windows PC, a USB cable and the Steam build of BioShock Infinite: the installer rejects any other BioShockInfinite.exe, and GOG and Epic copies are not supported yet. If the game is not found, drag its folder onto Install.bat. Saves live in /sdcard/BSI/user. Use Switch-Mode.bat to change between VR and Flat."
+  },
+  {
+    id: "102",
+    slug: "futurama-quest",
+    title: "Futurama Quest",
+    developer: "mrchrisster",
+    developer_url: "https://github.com/mrchrisster",
+    short_description: "The 2003 Futurama game, rebuilt natively for Quest 3 from a C++ decompilation and shown as a stereoscopic 3D window over passthrough. Bring your own Xbox ISO.",
+    category: 'decompilation',
+    status: 'in_development',
+    cover_image_url: '/covers/futurama-quest.png',
+    youtube_video_id: 'VGxI-xH8VX8',
+    supported_hardware: ["Quest 3"],
+    locomotion_types: ["Seated", "Virtual Screen (stereo 3D)", "Mixed Reality (passthrough)"],
+    has_6dof_controls: false,
+    internal_storage_path: "/sdcard/Futurama/",
+    base_game_url: "https://en.wikipedia.org/wiki/Futurama_(video_game)",
+    base_game_store: "Requires your own copy of Futurama (Xbox, NTSC-U or PAL)",
+    port_download_url: "https://github.com/mrchrisster/futurama-quest/releases/download/v0.1.2/futurama-quest-v0.1.2.apk",
+    port_download_source: "GitHub Releases",
+    github_url: "https://github.com/mrchrisster/futurama-quest",
+    latest_version: "v0.1.2",
+    last_github_update: "2026-11-15T00:29:35Z",
+    featured: false,
+    installation_guide: `### Overview
+**Futurama Quest** runs the 2003 *Futurama* game natively on Meta Quest 3 (OpenXR and Vulkan). It is built from [Futurama-The-Game-The-Recomp](https://github.com/hiburn8/Futurama-The-Game-The-Recomp), a C++ decompilation of the original game. The game is shown in a stereoscopic 3D window floating over passthrough. It is not first-person VR.
+
+**Install type: APK plus your own Xbox disc image.** The APK contains no game data.
+
+> [!WARNING]
+> **Early release (v0.1.2).** Expect rough edges and report problems on the project's GitHub issues.
+
+---
+
+### What you need
+1. **Meta Quest 3** with Developer Mode on.
+2. Your own original Xbox **Futurama** disc (NTSC-U or PAL), as a \`.iso\` image or as extracted files (\`default.xbe\` plus its assets). Any filename matching \`*futurama*.iso\` works.
+
+---
+
+### Step-by-step installation
+1. Download \`futurama-quest-v0.1.2.apk\` from the GitHub release.
+2. Install it with SideQuest, Meta Quest Developer Hub or \`adb install -r futurama-quest-v0.1.2.apk\`.
+3. Copy your ISO (or the extracted files) to **one** of these folders on the headset:
+   - \`/sdcard/Futurama/\`
+   - \`/sdcard/Download/\`
+   - \`/sdcard/Android/data/com.futuramarecomp.app/files/\`
+4. Open **Library → Unknown Sources → Futurama**.`,
+    troubleshooting_notes: "Quest 3; early release. Shown as a stereoscopic 3D window over passthrough, not first-person VR. Needs your own Xbox Futurama disc (NTSC-U or PAL) as an ISO whose name contains \"futurama\", or as extracted files with default.xbe, in /sdcard/Futurama/, /sdcard/Download/ or the app's Android/data files folder."
+  },
+  {
+    id: "103",
+    slug: "silent-hill-vr",
+    title: "Silent Hill VR",
+    developer: "renangto15722-arch",
+    developer_url: "https://github.com/renangto15722-arch",
+    short_description: "The original 1999 Silent Hill as a standalone Quest 3 VR port: 6DoF head and hand tracking, roomscale, and weapons you draw from hip, chest and shoulder holsters. Bring your own USA disc.",
+    category: 'decompilation',
+    status: 'in_development',
+    cover_image_url: '/covers/silent-hill-vr.png',
+    youtube_video_id: 'jmQHxjxKQUk',
+    supported_hardware: ["Quest 3"],
+    locomotion_types: ["Smooth Locomotion", "Roomscale"],
+    has_6dof_controls: true,
+    internal_storage_path: "/sdcard/SilentHillVR/gamedata/",
+    base_game_url: "https://en.wikipedia.org/wiki/Silent_Hill_(video_game)",
+    base_game_store: "Requires your own copy of Silent Hill (PS1, USA, SLUS-00707)",
+    port_download_url: "https://github.com/renangto15722-arch/Silent-Hill-1999-Quest-Standalone/releases/download/v0.1/SilentHillVR-Quest-0.1.apk",
+    port_download_source: "GitHub Releases",
+    github_url: "https://github.com/renangto15722-arch/Silent-Hill-1999-Quest-Standalone",
+    latest_version: "v0.1",
+    last_github_update: "2026-11-16T20:34:37Z",
+    featured: false,
+    installation_guide: `### Overview
+**Silent Hill VR** is a standalone Meta Quest 3 VR port of the original PlayStation *Silent Hill* (1999), based on the Silent Hill PC port and decompilation project. It runs on the headset with no PC and no streaming: 6DoF head and hand tracking with roomscale, hip, chest and shoulder holsters, and PGXP geometry and texture stabilisation. VR hands come from UltimateXR BigHands (MIT).
+
+**Install type: APK plus your own disc image.** No game files are distributed.
+
+> [!WARNING]
+> **Work in progress (v0.1 pre-release).** The first public build. Expect bugs and missing features, and report problems on the project's GitHub issues.
+
+---
+
+### What you need
+1. **Meta Quest 3** with Developer Mode on.
+2. Your own **Silent Hill (USA)** disc, SLUS-00707, as \`Silent Hill (USA).bin\` and \`Silent Hill (USA).cue\`.
+3. Optional: the HD texture pack (keep it zipped) and the HD maps linked from the project's README.
+
+---
+
+### Step-by-step installation
+1. Download \`SilentHillVR-Quest-0.1.apk\` from the GitHub release and install it with SideQuest or \`adb install\`.
+2. Copy \`Silent Hill (USA).bin\` and \`Silent Hill (USA).cue\` to \`/sdcard/SilentHillVR/gamedata/\`.
+3. Optional: put the zipped HD textures in \`/sdcard/SilentHillVR/gamedata/texturemods/\` and the HD map folders (such as \`TIM\`) in \`/sdcard/SilentHillVR/gamedata/load/\`.
+4. Open **Library → Unknown Sources → Silent Hill VR** and allow **All files access** when asked.
+
+On Windows, \`Install-SilentHillVR.bat\` from the release does the same over USB: it fetches adb from Google if needed, installs the APK, grants storage access and copies your files.
+
+Saves and logs stay in \`/sdcard/SilentHillVR\` after an uninstall.
+
+---
+
+### Controls (Touch controllers)
+
+| Control | Action |
+| --- | --- |
+| Trigger | Shoot or attack |
+| Grip near hip, chest or shoulder | Draw or holster a weapon |
+| Hold X | Item screen |
+| Hold Y | PC options |
+| Hold A (2 s) | Healing and map wheel |`,
+    troubleshooting_notes: "Quest 3; v0.1 work-in-progress pre-release. Needs your own USA disc (SLUS-00707) named Silent Hill (USA).bin and Silent Hill (USA).cue in /sdcard/SilentHillVR/gamedata/. Allow All files access on first launch or the game cannot read the disc. HD textures stay zipped in gamedata/texturemods/. Saves and logs in /sdcard/SilentHillVR survive an uninstall."
+  },
+  {
+    id: '104',
+    slug: "silent-hill-3-vr",
+    title: "Silent Hill 3 VR",
+    developer: "moistman42069",
+    developer_url: "https://github.com/moistman42069",
+    short_description: "Silent Hill 3 in standalone Quest VR, running your own PC copy of the game. Unofficial fan port, testers wanted.",
+    category: "decompilation",
+    status: "playable_beta",
+    cover_image_url: "/covers/silent-hill-3-vr.png",
+    youtube_video_id: "wUZACFik0WU",
+    supported_hardware: ["Quest 2","Quest 3","Quest 3S","Quest Pro"],
+    locomotion_types: ["Seated","Standing"],
+    has_6dof_controls: true,
+    internal_storage_path: "N/A (the launcher copies your game folder or .zip onto the headset)",
+    base_game_url: "https://en.wikipedia.org/wiki/Silent_Hill_3",
+    base_game_store: "Requires your own PC copy of Silent Hill 3 (2003), any edition",
+    port_download_url: "https://github.com/moistman42069/SilentHill3-Quest-VR/releases/download/v0.1.10/SH3QuestVR-0.1.10.apk",
+    port_download_source: "GitHub Releases",
+    github_url: "https://github.com/moistman42069/SilentHill3-Quest-VR",
+    latest_version: "v0.1.10",
+    last_github_update: "2026-11-28T16:28:46Z",
+    featured: false,
+    installation_guide: `### Overview
+**Silent Hill 3 VR** runs Silent Hill 3 natively on Meta Quest as a standalone app. The game's code is statically recompiled to ARM64 (no emulator), and the VR layer sits on top. It is an unofficial fan port and a test release (v0.1.10).
+
+**Install type: APK plus your own game files.** The APK contains no game. You copy your own PC copy of the game to the headset.
+
+---
+
+### What you need
+1. A Meta Quest headset (Quest 3 or 3S; Quest 2 and Pro are also listed by the project) with **Developer Mode** on.
+2. Your own **Silent Hill 3 (2003) for Windows PC**, in any edition: the game folder with \`sh3.exe\` and its data (about 5 GB), or a \`.zip\` of that folder.
+
+The project's README lists which exe copies are accepted. If the launcher reports a wrong version, check that list first.
+
+---
+
+### Step-by-step installation
+1. Install \`SH3QuestVR-0.1.10.apk\` from the [release page](https://github.com/moistman42069/SilentHill3-Quest-VR/releases/latest), using SideQuest or \`adb install\`.
+2. Copy your game folder, or a \`.zip\` of it, to the headset.
+3. Open **SH3 Quest VR**, choose the game folder, then start **Play in VR**.
+4. If the launcher offers an update, accept it. It can also be updated from the launcher's Updates option.
+
+### Reporting problems
+Use the launcher's "Save a report to Download" option and attach the logs to a GitHub issue on the project page.`,
+    troubleshooting_notes: null,
+  },
+  {
+    id: '105',
+    slug: "ridge-racer-v-vr",
+    title: "Ridge Racer V VR",
+    developer: "SgtBilko76",
+    developer_url: "https://github.com/SgtBilko76",
+    short_description: "Ridge Racer V on Quest 3 on a big curved 3D screen, with a head-tracked VR view once the race starts. Built from your own disc image.",
+    category: "decompilation",
+    status: "playable_beta",
+    cover_image_url: "/covers/ridge-racer-v-vr.jpg",
+    youtube_video_id: "KTl4OT7fQ9A",
+    supported_hardware: ["Quest 3"],
+    locomotion_types: ["Seated"],
+    has_6dof_controls: false,
+    internal_storage_path: "/sdcard/RidgeRacerV/",
+    base_game_url: "https://en.wikipedia.org/wiki/Ridge_Racer_V",
+    base_game_store: "Requires your own Ridge Racer V (PS2, US release SLUS-20002) disc image",
+    port_download_url: "https://github.com/SgtBilko76/ridgeracer5-vr/releases/download/v0.3.0/RidgeRacerV-VR-0.3.0.apk",
+    port_download_source: "GitHub Releases",
+    github_url: "https://github.com/SgtBilko76/ridgeracer5-vr",
+    latest_version: "v0.3.0",
+    last_github_update: "2026-11-23T16:24:31Z",
+    featured: false,
+    installation_guide: `### Overview
+**Ridge Racer V VR** is a standalone VR port of the PS2 racer for Meta Quest 3. It races on a big curved 3D screen with real stereo depth, and once a race has started you can switch to a head-tracked VR view.
+
+**Install type: APK plus your own disc image.** The APK contains no game code or data. The app reads the game from an \`.iso\` you provide and checks that it is the US release.
+
+---
+
+### What you need
+1. A **Meta Quest 3** with **Developer Mode** on.
+2. Your own **Ridge Racer V (PS2), US release (SLUS-20002)** disc image, as an \`.iso\` file.
+
+---
+
+### Step-by-step installation
+1. Install \`RidgeRacerV-VR-0.3.0.apk\` from the [release page](https://github.com/SgtBilko76/ridgeracer5-vr/releases), using SideQuest or \`adb install -r\`.
+2. Copy your disc image (any file name ending in \`.iso\`) to \`/sdcard/RidgeRacerV\` on the headset.
+3. Start **Ridge Racer V VR** from **Library → Unknown Sources**. Allow access to all files when asked.
+4. If the image is missing, or it is not the right version, the app says so inside the headset.
+
+Saves are kept in \`/sdcard/RidgeRacerV/memcard.ps2\`.
+
+### Controls (summary)
+- **Accelerate:** right trigger / A. **Brake:** left trigger / X.
+- **Steer:** left stick (analog). **Shift:** right and left grips.
+- **Change view:** B. **VR menu** (screen distance, size, 3D strength): hold the left stick click for one second, or press the Menu button.
+- **VR view ↔ curved screen:** press both stick clicks after the race has started.
+
+The full controller map is in the [project page](https://portroyale.online/ridgeracer5.html).`,
+    troubleshooting_notes: null,
+  },
+  {
+    id: '106',
+    slug: "jak-and-daxter-vr",
+    title: "Jak and Daxter VR",
+    developer: "moistman42069",
+    developer_url: "https://github.com/moistman42069",
+    short_description: "The Jak and Daxter trilogy (PS2) in standalone Quest VR, running natively through OpenGOAL. Unofficial test release; built from your own disc images.",
+    category: "decompilation",
+    status: "playable_beta",
+    cover_image_url: "/covers/jak-and-daxter-vr.jpg",
+    youtube_video_id: "VrQJMi8Qhk8",
+    supported_hardware: ["Quest 2","Quest 3","Quest 3S"],
+    locomotion_types: ["Seated","Standing"],
+    has_6dof_controls: true,
+    internal_storage_path: "N/A (the launcher imports your .iso and builds the game on the headset)",
+    base_game_url: "https://en.wikipedia.org/wiki/Jak_and_Daxter:_The_Precursor_Legacy",
+    base_game_store: "Requires your own Jak and Daxter disc images (.iso), any region",
+    port_download_url: "https://github.com/moistman42069/JakAndDaxter-Quest-VR/releases/download/v0.1.9/JakQuestVR-0.1.9.apk",
+    port_download_source: "GitHub Releases",
+    github_url: "https://github.com/moistman42069/JakAndDaxter-Quest-VR",
+    latest_version: "v0.1.9",
+    last_github_update: "2026-11-23T16:24:45Z",
+    featured: false,
+    installation_guide: `### Overview
+**Jak and Daxter VR** brings the PS2 trilogy (Jak and Daxter: The Precursor Legacy, Jak II and Jak 3) to Meta Quest as a standalone app. The games run natively through [OpenGOAL](https://opengoal.dev), with a VR layer that shows them in first person through Jak's eyes, or in third person where first person does not fit (vehicles, turrets, the Zoomer). It is an unofficial fan port and a test release (v0.1.9). The project's main purpose right now is collecting logs, so please send them if something goes wrong.
+
+**Install type: APK plus your own disc images.** The APK contains no game. The headset builds each game from your disc image the first time you add it.
+
+---
+
+### What you need
+1. A **Meta Quest 2, 3 or 3S** with **Developer Mode** on.
+2. Your own disc images of the games (\`.iso\`), from any region (US, PAL, Japanese, Korean).
+
+---
+
+### Step-by-step installation
+1. Install \`JakQuestVR-0.1.9.apk\` from the [release page](https://github.com/moistman42069/JakAndDaxter-Quest-VR/releases/latest), using SideQuest or \`adb install\`.
+2. Open **Jak and Daxter VR** from the headset's library and follow the launcher.
+3. Add each game's disc image. The launcher builds that game from source on the headset. This takes time, so keep the headset on and charged.
+4. Start the game from the launcher. The VR menu has the options and the launcher's own updater.
+
+### Reporting problems
+The launcher can save logs. Send them with a description of what happened to the project's GitHub issues.`,
+    troubleshooting_notes: null,
   }
 ]
