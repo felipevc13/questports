@@ -110,3 +110,7 @@ Open a draft PR. In the body, list the package ids, the media sources (SGDB grid
 - The Bash safety check refuses long one-liners with nested `$(...)` and loops, even when they delete nothing. Put the logic in a script in the scratchpad and run it with `python3 -I`.
 - YouTube oEmbed needs the URL encoded (`curl -G --data-urlencode`). Otherwise it looks like every video is gone.
 - A reviewer subagent may look at the working tree mid-change. Commit before you ask for a review.
+- `GAME_VIDEO_PREVIEWS` windows do not accept `h:mm:ss`: `parseSeconds` reads `1:22:05` as 1. Past one hour, write minutes:seconds (`82:05`).
+- A YouTube title is not proof of the game. "SCP in VR" turned out to be SCP Labrat, a different game, so look at the frames before you pick a clip.
+- If the APK bundles the game (`direct_apk` + `workflowType: 'direct'`), add the slug to the self-contained list in `tests/mock-quest.test.ts`.
+- When you merge another agent's port PR, renumber the mock ids and set the counts to the real totals. Their branch counts against its own base.

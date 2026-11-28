@@ -33,11 +33,23 @@ export function parseSeconds(val: string | number | undefined | null, fallback =
  * List of port slugs that have verified local MP4 preview clips available in /previews/
  */
 export const AVAILABLE_VIDEO_PREVIEWS: string[] = [
+  '0ad-vr',
+  'wario-land-4-vr',
+  'forza-horizon-vr',
+  'gran-turismo-4-vr',
+  'crash-bandicoot-launcher',
+  'warzone-2100-vr',
+  'no-gravity-vr',
+  'rage-racer-vr',
   'age-of-joy',
   'bioshock-infinite-quest',
   'futurama-quest',
   'silent-hill-vr',
   'silent-hill-3-vr',
+  'scp-containment-breach-vr',
+  'warioware-twisted-vr',
+  'bully-vr',
+  'vtmb-resource-vr',
   'ridge-racer-v-vr',
   'jak-and-daxter-vr',
   'arx-libertatis-vr',
@@ -798,5 +810,21 @@ export const GAME_VIDEO_PREVIEWS: Record<string, PreviewConfig> = {
 
   // jak-and-daxter-vr (PC VR recording of the VR mod, NotAGameAddict; no Quest recording found)
   'jak-and-daxter-vr': { start: '2:50', end: '3:05' },
-  'VrQJMi8Qhk8': { start: '2:50', end: '3:05' }
+  'VrQJMi8Qhk8': { start: '2:50', end: '3:05' },
+
+  // scp-containment-breach-vr (original PC game footage, FuryBlaze; no Quest recording found)
+  'scp-containment-breach-vr': { start: '1:56', end: '2:11' },
+  'PNtRQu0TbMU': { start: '1:56', end: '2:11' },
+
+  // warioware-twisted-vr (original GBA longplay; no Quest recording found)
+  'warioware-twisted-vr': { start: '82:05', end: '82:20' },
+  '3Cu7EEq8p5U': { start: '82:05', end: '82:20' },
+
+  // bully-vr (VR recording of the mod, VirtualizateVR)
+  'bully-vr': { start: '0:40', end: '0:55' },
+  'HvTG2WS-X-Q': { start: '0:40', end: '0:55' },
+
+  // vtmb-resource-vr (Quest standalone recording, NotAGameAddict)
+  'vtmb-resource-vr': { start: '10:21', end: '10:33' },
+  '7ybdeXu4RSQ': { start: '10:21', end: '10:33' }
 }
