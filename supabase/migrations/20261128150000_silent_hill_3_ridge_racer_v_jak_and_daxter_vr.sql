@@ -1,7 +1,9 @@
--- Add Silent Hill 3 VR (moistman42069/SilentHill3-Quest-VR) and Ridge Racer V VR (SgtBilko76/ridgeracer5-vr).
--- Silent Hill 3: package dev.sh3quest.vr and Ridge Racer V: package com.bilko.rr5vr, both read from the
--- latest release APKs with scripts/verify-apk-packages.mjs (28 Nov 2026 and 23 Nov 2026).
--- Both need the player's own game files (no game data in the APK). Neither has a cover or a video yet:
+-- Add Silent Hill 3 VR (moistman42069/SilentHill3-Quest-VR), Ridge Racer V VR (SgtBilko76/ridgeracer5-vr)
+-- and Jak and Daxter VR (moistman42069/JakAndDaxter-Quest-VR).
+-- Silent Hill 3: package dev.sh3quest.vr, Ridge Racer V: package com.bilko.rr5vr, Jak and Daxter: package
+-- dev.jakquest.vr, all read from the latest release APKs with scripts/verify-apk-packages.mjs.
+-- All need the player's own game files (no game data in the APK). Jak and Daxter's headset launcher builds
+-- each game from the player's .iso on the device (README, docs/BUILDING.md). No cover or video yet:
 -- cover_image_url and youtube_video_id stay null until media and rights are reviewed.
 --
 -- Apply manually in the Supabase SQL editor after merge.
@@ -112,6 +114,51 @@ Saves are kept in `/sdcard/RidgeRacerV/memcard.ps2`.
 - **VR view ↔ curved screen:** press both stick clicks after the race has started.
 
 The full controller map is in the [project page](https://portroyale.online/ridgeracer5.html).$guide$,
+  null
+),
+(
+  'jak-and-daxter-vr',
+  'Jak and Daxter VR',
+  'moistman42069',
+  'https://github.com/moistman42069',
+  'The Jak and Daxter trilogy (PS2) in standalone Quest VR, running natively through OpenGOAL. Unofficial test release; built from your own disc images.',
+  'decompilation',
+  'playable_beta',
+  null,
+  null,
+  array['Quest 3', 'Quest 3S'],
+  array['Seated', 'Standing'],
+  true,
+  null,
+  'https://en.wikipedia.org/wiki/Jak_and_Daxter:_The_Precursor_Legacy',
+  'Requires your own Jak and Daxter disc images (.iso), any region',
+  'https://github.com/moistman42069/JakAndDaxter-Quest-VR/releases/download/v0.1.9/JakQuestVR-0.1.9.apk',
+  'GitHub Releases',
+  'https://github.com/moistman42069/JakAndDaxter-Quest-VR',
+  'v0.1.9',
+  '2026-11-23T16:24:45Z',
+  false,
+  $guide$### Overview
+**Jak and Daxter VR** brings the PS2 trilogy (Jak and Daxter: The Precursor Legacy, Jak II and Jak 3) to Meta Quest as a standalone app. The games run natively through [OpenGOAL](https://opengoal.dev), with a VR layer that shows them in first person through Jak's eyes, or in third person where first person does not fit (vehicles, turrets, the Zoomer). It is an unofficial fan port and a test release (v0.1.9). The project's main purpose right now is collecting logs, so please send them if something goes wrong.
+
+**Install type: APK plus your own disc images.** The APK contains no game. The headset builds each game from your disc image the first time you add it.
+
+---
+
+### What you need
+1. A **Meta Quest 2, 3 or 3S** with **Developer Mode** on.
+2. Your own disc images of the games (`.iso`), from any region (US, PAL, Japanese, Korean).
+
+---
+
+### Step-by-step installation
+1. Install `JakQuestVR-0.1.9.apk` from the [release page](https://github.com/moistman42069/JakAndDaxter-Quest-VR/releases/latest), using SideQuest or `adb install`.
+2. Open **Jak and Daxter VR** from the headset's library and follow the launcher.
+3. Add each game's disc image. The launcher builds that game from source on the headset. This takes time, so keep the headset on and charged.
+4. Start the game from the launcher. The VR menu has the options and the launcher's own updater.
+
+### Reporting problems
+The launcher can save logs. Send them with a description of what happened to the project's GitHub issues.$guide$,
   null
 )
 on conflict (slug) do nothing;
