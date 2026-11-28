@@ -37,6 +37,9 @@ export const AVAILABLE_VIDEO_PREVIEWS: string[] = [
   'bioshock-infinite-quest',
   'futurama-quest',
   'silent-hill-vr',
+  'silent-hill-3-vr',
+  'ridge-racer-v-vr',
+  'jak-and-daxter-vr',
   'arx-libertatis-vr',
   'astroquest',
   'avp-vr',
@@ -783,5 +786,17 @@ export const GAME_VIDEO_PREVIEWS: Record<string, PreviewConfig> = {
 
   // silent-hill-vr (Quest 3 recording of this port, NotAGameAddict)
   'silent-hill-vr': { start: '1:48', end: '2:00' },
-  'jmQHxjxKQUk': { start: '1:48', end: '2:00' }
+  'jmQHxjxKQUk': { start: '1:48', end: '2:00' },
+
+  // silent-hill-3-vr (Quest 3 standalone recording, NotAGameAddict)
+  'silent-hill-3-vr': { start: '10:52', end: '11:07' },
+  'wUZACFik0WU': { start: '10:52', end: '11:07' },
+
+  // ridge-racer-v-vr (original PS2 game footage; no Quest recording found)
+  'ridge-racer-v-vr': { start: '16:37', end: '16:52' },
+  'KTl4OT7fQ9A': { start: '16:37', end: '16:52' },
+
+  // jak-and-daxter-vr (PC VR recording of the VR mod, NotAGameAddict; no Quest recording found)
+  'jak-and-daxter-vr': { start: '2:50', end: '3:05' },
+  'VrQJMi8Qhk8': { start: '2:50', end: '3:05' }
 }

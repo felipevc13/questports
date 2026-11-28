@@ -223,6 +223,8 @@ Do not run these. Do not delete them. They are one-offs, and several still targe
 
 ## Add a port, a cover, or a preview
 
+Step-by-step recipe with commands (SteamGridDB without an API key, YouTube clips, the 15 s preview, what tests expect): [docs/add-port-playbook.md](docs/add-port-playbook.md).
+
 ### Search aliases
 
 Catalog search folds case, accents, and punctuation, so `half life`, `half-life`, and `halflife` already match a title that says Half-Life. Roman numerals in a title match the digit (`Quake II` matches `quake 2`). Abbreviations and nicknames that are not in the title live in `app/data/searchAliases.ts`, keyed by port slug (`rdr` for `red-dead-redemption-vr`).

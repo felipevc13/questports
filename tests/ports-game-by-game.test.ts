@@ -7,7 +7,7 @@ import { isOneClickApkAsset, patchOnlyGuideFor, refusesOneClickInstall } from '.
 
 describe('Game-by-Game Automated Verification Suite (All 103 Ports)', () => {
   it('indexes all 103 ports in database', () => {
-    expect(INITIAL_PORTS.length).toBe(103)
+    expect(INITIAL_PORTS.length).toBe(106)
   })
 
   it('credits WinlatorXR to the WinlatorXR team and the project repo', () => {

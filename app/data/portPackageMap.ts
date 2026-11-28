@@ -1607,6 +1607,27 @@ export const PORT_PACKAGE_CONFIGS: Record<string, PortPackageConfig> = {
     installType: 'apk_and_assets',
     criticalFiles: []
   },
+  'jak-and-daxter-vr': {
+    slug: 'jak-and-daxter-vr',
+    packageName: 'dev.jakquest.vr',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: []
+  },
+  'ridge-racer-v-vr': {
+    slug: 'ridge-racer-v-vr',
+    packageName: 'com.bilko.rr5vr',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: []
+  },
+  'silent-hill-3-vr': {
+    slug: 'silent-hill-3-vr',
+    packageName: 'dev.sh3quest.vr',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: []
+  },
   'starship-vr': {
     slug: 'starship-vr',
     packageName: 'com.starship.vr',
