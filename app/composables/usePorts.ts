@@ -4,6 +4,7 @@ import { versionedCoverUrl } from '~/data/coverUrl'
 import type { Port } from '~/types/port'
 import { withCatalogFilterFields } from '~/lib/portOrigin'
 import { readCommunityScore } from '~/lib/communityReviews'
+import { readInstallCountRows } from '~/lib/liveInstallCounts'
 
 /**
  * Fields the catalog cards, filters, sort, library rows, and in-app home use.
@@ -130,6 +131,23 @@ export const usePorts = () => {
     return INITIAL_PORTS.map(port => mockPort(port, mediaBase))
   }
 
+  /**
+   * Live install counts for the browser, read after hydration. The prerendered
+   * catalog keeps the counts from deploy time. Null when the read fails.
+   */
+  const fetchLiveInstallCounts = async (): Promise<Record<string, number> | null> => {
+    if (!isConfigured || !client) return null
+    try {
+      const { data, error } = await client
+        .from('port_install_counts')
+        .select('port_slug, installs')
+      if (error) return null
+      return readInstallCountRows(data)
+    } catch {
+      return null
+    }
+  }
+
   const fetchPortBySlug = async (slug: string): Promise<Port | null> => {
     if (isConfigured && client) {
       try {
@@ -162,6 +180,7 @@ export const usePorts = () => {
 
   return {
     fetchPorts,
-    fetchPortBySlug
+    fetchPortBySlug,
+    fetchLiveInstallCounts
   }
 }

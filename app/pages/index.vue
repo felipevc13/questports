@@ -589,18 +589,27 @@ import { NO_PC_BADGE, noPcInstall } from '~/lib/noPcInstall'
 import { coverThumbUrl } from '~/data/coverUrl'
 import { COMMUNITY_TABLE_MIN, communityTableLabel } from '~/lib/communityReviews'
 import { useTrack } from '~/composables/useTrack'
+import { applyLiveInstallCounts } from '~/lib/liveInstallCounts'
 
 const mediaBase = computed(() => String(useRuntimeConfig().public.mediaBase || ''))
 const route = useRoute()
 const router = useRouter()
 const { track } = useTrack()
-const { fetchPorts } = usePorts()
+const { fetchPorts, fetchLiveInstallCounts } = usePorts()
 const suggestModal = useSuggestModal()
 const questAdb = useQuestAdb()
 const { inApp } = useAppBridge()
 
 const { data: portsData } = await useAsyncData('ports', () => fetchPorts())
 const ports = computed(() => portsData.value || [])
+
+// The prerendered catalog holds the install counts from deploy time. Swap in
+// the live ones after hydration; on failure the prerendered counts stay.
+onMounted(async () => {
+  const counts = await fetchLiveInstallCounts()
+  if (!counts || !portsData.value) return
+  portsData.value = applyLiveInstallCounts(portsData.value, counts)
+})
 
 const { data: verificationData } = await useAsyncData('port-verifications', () => fetchVerificationRecords())
 const verificationRecords = computed(() => verificationData.value || [])

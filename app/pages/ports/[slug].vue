@@ -1729,6 +1729,7 @@ import TransferProgress from '~/components/TransferProgress.vue'
 import CommunityReports from '~/components/CommunityReports.vue'
 import OtherBuilds from '~/components/OtherBuilds.vue'
 import { otherBuildsFor } from '~/data/otherBuilds'
+import { liveInstallCount } from '~/lib/liveInstallCounts'
 
 const route = useRoute()
 const router = useRouter()
@@ -1737,13 +1738,20 @@ onMounted(() => {
   backTo.value = catalogReturnTarget(window.history.state?.back)
 })
 const slug = route.params.slug as string
-const { fetchPortBySlug } = usePorts()
+const { fetchPortBySlug, fetchLiveInstallCounts } = usePorts()
 const questAdb = useQuestAdb()
 const questBrowser = useQuestBrowser()
 const { inApp } = useAppBridge()
 const connectChrome = computed(() => questConnectChrome(questAdb.connectionPhase.value, questAdb.isConnected.value))
 
 const { data: port } = await useAsyncData(`port-${slug}`, () => fetchPortBySlug(slug))
+// The prerendered page holds the install count from deploy time. Read the live one after hydration.
+onMounted(async () => {
+  const counts = await fetchLiveInstallCounts()
+  if (!counts || !port.value) return
+  const installs = liveInstallCount(port.value, counts)
+  if (installs !== (port.value.installs ?? 0)) port.value = { ...port.value, installs }
+})
 const detailHeadsets = computed(() => normalizeHeadsetList(port.value?.supported_hardware))
 
 if (missingPortError(port.value)) {
