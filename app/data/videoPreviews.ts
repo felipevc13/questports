@@ -50,6 +50,12 @@ export const AVAILABLE_VIDEO_PREVIEWS: string[] = [
   'warioware-twisted-vr',
   'bully-vr',
   'vtmb-resource-vr',
+  'black-vr',
+  'borderlands-2-vr-standalone',
+  'mareshine-quest',
+  'redriver-vr-enhanced',
+  'timesplitters-future-perfect-vr',
+  'surgeon-simulator-vr',
   'ridge-racer-v-vr',
   'jak-and-daxter-vr',
   'arx-libertatis-vr',
@@ -826,5 +832,28 @@ export const GAME_VIDEO_PREVIEWS: Record<string, PreviewConfig> = {
 
   // vtmb-resource-vr (Quest standalone recording, NotAGameAddict)
   'vtmb-resource-vr': { start: '10:21', end: '10:33' },
-  '7ybdeXu4RSQ': { start: '10:21', end: '10:33' }
+  '7ybdeXu4RSQ': { start: '10:21', end: '10:33' },
+
+  // black-vr (Quest standalone recording by the port author, Bassquake)
+  'black-vr': { start: '1:20', end: '1:35' },
+  'xVwFgBVxQNE': { start: '1:20', end: '1:35' },
+
+  // borderlands-2-vr-standalone (PC VR footage of Borderlands 2 VR, T0X1N; no Quest recording of this port found)
+  'borderlands-2-vr-standalone': { start: '4:28', end: '4:43' },
+  'LQ7BFRIMwk4': { start: '4:28', end: '4:43' },
+
+  // mareshine-quest (original GameCube longplay, Crystal Longplays; no Quest recording found)
+  'mareshine-quest': { start: '12:24', end: '12:39' },
+  'D5QOyn-tXH4': { start: '12:24', end: '12:39' },
+
+  // redriver-vr-enhanced: the card plays the author's whole Quest video (FafBt4-Owts), no window.
+  // The hover MP4 is 2D Driver 2 footage (World-of-Longplays hfEF_z0JfcQ, 6:54-7:09): the author's video would not download.
+
+  // timesplitters-future-perfect-vr (Quest 3 recording by the port author, Yurgil)
+  'timesplitters-future-perfect-vr': { start: '1:25', end: '1:40' },
+  'yMOOt4O6xBM': { start: '1:25', end: '1:40' },
+
+  // surgeon-simulator-vr (Quest 3 recording of this port, EVERYDAY VR Gameplay)
+  'surgeon-simulator-vr': { start: '0:53', end: '1:08' },
+  'yQ4_UE1kZTk': { start: '0:53', end: '1:08' }
 }
