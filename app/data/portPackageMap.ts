@@ -3071,6 +3071,90 @@ export const PORT_PACKAGE_CONFIGS: Record<string, PortPackageConfig> = {
       description: 'Vampire/ (with pack000.vpk), Unofficial_Patch/, credits/ and pack.json from the release pack.'
     }]
   },
+  'black-vr': {
+    slug: 'black-vr',
+    packageName: 'com.bassquake.black.vr',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: [],
+    fileGuidance: 'Open Black VR once and allow all files access, so it creates Android/data/com.bassquake.black.vr/files/assets. Then copy your Xbox Black .iso (or default.xbe with its data folders) into that assets folder. If USB cannot list Android/data, confirm after you have copied the files.',
+    sourceStoreName: 'Other',
+    targetPath: '/sdcard/Android/data/com.bassquake.black.vr/files/assets/',
+    folders: [{
+      id: 'black_disc', name: 'Black (Xbox) game files', folderName: 'assets',
+      targetPath: '/sdcard/Android/data/com.bassquake.black.vr/files/assets/', required: true, acceptance: 'confirm',
+      description: 'Your Xbox Black (USA or Europe) .iso, or default.xbe with its data folders.'
+    }]
+  },
+  'borderlands-2-vr-standalone': {
+    slug: 'borderlands-2-vr-standalone',
+    packageName: 'com.bl2vrport.borderlands2vr',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: [],
+    fileGuidance: 'Open the app once and allow file access so it creates /sdcard/Borderlands2VR/. Then download the game from Steam inside the launcher, or copy Binaries, Engine, Gearbox, WillowGame and DLC from steamapps/common/Borderlands 2 VR into /sdcard/Borderlands2VR/ (about 10.8 GB).',
+    sourceStoreName: 'Steam',
+    targetPath: '/sdcard/Borderlands2VR/',
+    folders: [{
+      id: 'bl2vr_files', name: 'Borderlands 2 VR game files', folderName: 'Borderlands2VR',
+      targetPath: '/sdcard/Borderlands2VR/', required: true, acceptance: 'confirm',
+      description: 'Binaries, Engine, Gearbox, WillowGame and DLC from your Steam install, or downloaded by the launcher.'
+    }]
+  },
+  'mareshine-quest': {
+    slug: 'mareshine-quest',
+    packageName: 'io.github.them3dium.mareshine.quest',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: [],
+    fileGuidance: 'Put your Super Mario Sunshine disc image (GMSE01, revision 0, .iso) on the headset, for example in Download, then pick it in the app under Settings → Game → Disc image.',
+    sourceStoreName: 'Other',
+    targetPath: '/sdcard/Download/',
+    folders: [{
+      id: 'sms_disc', name: 'Super Mario Sunshine disc image', folderName: 'Download',
+      targetPath: '/sdcard/Download/', required: true, acceptance: 'confirm',
+      description: 'North American GMSE01 revision 0 .iso. Select it in the app.'
+    }]
+  },
+  'redriver-vr-enhanced': {
+    slug: 'redriver-vr-enhanced',
+    packageName: 'io.github.opendriver2.quest',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: [],
+    fileGuidance: 'Copy both Driver 2 PlayStation disc images (and optionally Driver USA) into Download, then pick them with Select Driver 2 discs in the app. Raw Mode 2 BIN or IMG keeps the movies.',
+    sourceStoreName: 'Other',
+    targetPath: '/sdcard/Download/',
+    folders: [{
+      id: 'driver2_discs', name: 'Driver 2 disc images', folderName: 'Download',
+      targetPath: '/sdcard/Download/', required: true, acceptance: 'confirm',
+      description: 'Driver 2 disc 1 and disc 2 (BIN, IMG or ISO), plus Driver (USA) if you have it. Select them in the app.'
+    }]
+  },
+  'timesplitters-future-perfect-vr': {
+    slug: 'timesplitters-future-perfect-vr',
+    packageName: 'org.tsfp.quest',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: [],
+    fileGuidance: 'Open the app once, then put your US Xbox ISO in Android/data/org.tsfp.quest/files/ and press Import, or copy the extracted game as files/game/ with default.xbe, pak/ and xmv/. If USB cannot list Android/data, confirm after you have copied the files.',
+    sourceStoreName: 'Other',
+    targetPath: '/sdcard/Android/data/org.tsfp.quest/files/',
+    folders: [{
+      id: 'tsfp_game', name: 'TimeSplitters: Future Perfect game', folderName: 'files',
+      targetPath: '/sdcard/Android/data/org.tsfp.quest/files/', required: true, acceptance: 'confirm',
+      description: 'US Xbox ISO (title 45410066) to import, or game/ with default.xbe, pak/ and xmv/.'
+    }]
+  },
+  'surgeon-simulator-vr': {
+    slug: 'surgeon-simulator-vr',
+    packageName: 'com.lauti8483.surgeonquest3',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: [],
+    fileGuidance: 'Copy your PC Surgeon Simulator: Experience Reality folder (with SSER.exe and SSER_Data) to the headset, then select that folder in the launcher. It checks 138 files before Launch.',
+    sourceStoreName: 'Steam'
+  },
   'wario-land-4-vr': {
     slug: 'wario-land-4-vr',
     packageName: 'com.wl4recomp.quest',

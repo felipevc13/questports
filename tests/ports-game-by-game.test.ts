@@ -7,7 +7,7 @@ import { isOneClickApkAsset, patchOnlyGuideFor, refusesOneClickInstall } from '.
 
 describe('Game-by-Game Automated Verification Suite', () => {
   it('indexes every port in the offline catalog', () => {
-    expect(INITIAL_PORTS.length).toBe(118)
+    expect(INITIAL_PORTS.length).toBe(124)
   })
 
   it('credits WinlatorXR to the WinlatorXR team and the project repo', () => {
