@@ -15,6 +15,7 @@
 export const PORT_SEARCH_ALIASES: Record<string, readonly string[]> = {
   'forza-horizon-vr': ['forza', 'forza horizon', 'fh1', 'pinyon shift'],
   'gran-turismo-4-vr': ['gt4', 'gt 4', 'gt4 revisited', 'gt4r', 'gt4 spec ii', 'gt4 online', 'gran turismo 4 spec 2'],
+  '18-wheeler-vr': ['18 wheeler', 'american pro trucker', 'truck'],
   'm64plus-quest': ['n64', 'nintendo 64', 'mupen', 'mupen64plus', 'm64plus'],
   splatquest: ['splatoon', 'splatoon 1', 'splatoon wii u'],
   'mario-kart-arcade-gp-vr': ['mario kart arcade', 'mkgp', 'mkgp2', 'mario kart gp', 'opengp', 'questgp'],

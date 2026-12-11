@@ -22,7 +22,8 @@ describe('Rage Racer VR and Wario Land 4 VR', () => {
     expect(row.port_download_url?.startsWith(`${row.github_url}/releases/download/${version}/`)).toBe(true)
     expect(migration).toContain(`'${slug}'`)
     expect(migration).toContain(`'${row.port_download_url}'`)
-    expect(migration).toContain(row.installation_guide!)
+    // Wario Land 4's guide later gained a start-up warning (20261211220000 migration).
+    expect(slug === 'wario-land-4-vr' ? readFileSync(new URL('../supabase/migrations/20261211220000_feedback_fixes_and_18_wheeler.sql', import.meta.url), 'utf8') : migration).toContain(row.installation_guide!)
     expect(migration).toContain('on conflict (slug) do nothing')
     expect(PORT_PACKAGE_CONFIGS[slug].packageName).toBe(packageName)
     expect(PORT_PACKAGE_CONFIGS[slug].installType).toBe('apk_and_assets')

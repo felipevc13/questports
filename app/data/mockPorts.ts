@@ -4623,7 +4623,7 @@ Menus: point with either controller and pull the trigger to click, A is Enter, B
     short_description: 'Fate of the Galaxy, the free Star Wars Original Trilogy space combat mod, in stereo VR with full 3D cockpits on Meta Quest 3 and PICO, on the FreeSpace Open engine.',
     category: 'source_port',
     status: 'playable_beta',
-    install_workflow: 'pc_assets',
+    install_workflow: 'direct',
     cover_image_url: '/covers/fotg-vr.jpg',
     youtube_video_id: 'Yy2Cr9rJHQ4',
     supported_hardware: ['Quest 3', 'Quest 3S'],
@@ -4647,42 +4647,41 @@ Menus: point with either controller and pull the trigger to click, A is Enter, B
 ---
 
 ### Prerequisites
-* Meta Quest 3 (tested). PICO 4 / Neo 3 are untested.
-* A PC with Python 3, 7-Zip and the headset on USB, or Knossos.NET.
-* About 9 GB of free storage on the headset.
+* Meta Quest 3 or 3S with Developer Mode on. Tested by the author on Quest 3; on Quest 3S see the start-up tips below.
+* Wi-Fi on the headset and about 5 GB of free storage.
 
 ---
 
 ### Step-by-Step Installation
-1. Install the APK via 1-click on QuestPorts or install \`FotG-VR-v0.1.0-beta.apk\` with SideQuest or \`adb install -r -g\`.
-2. Put the game data on the headset so that \`/sdcard/FotG/FotG_R/data\` holds \`tables\`, \`models\`, \`maps\` and so on. Either:
-   * On the PC, run [\`get_fotg_data.py\`](https://github.com/SgtBilko76/FotG-VR/blob/fotg-vr/tools/quest/get_fotg_data.py) as \`python3 get_fotg_data.py --push\`. It downloads the newest release from the official Nebula server, checks it and copies it over.
-   * Or install Fate of the Galaxy with [Knossos.NET](https://knossosnet.github.io/Knossos-Release-Page/) on the PC and copy the \`data\` folder from its \`FotG_R-<version>\` folder to \`/sdcard/FotG/FotG_R\` with SideQuest.
-3. Start **Fate of the Galaxy VR** from **Unknown Sources** and allow "access to all files" when asked.
+1. Install the APK via 1-click on QuestPorts, or install \`FotG-VR-v0.3.8-beta.apk\` with SideQuest or \`adb install -r -g\`.
+2. Start **Fate of the Galaxy VR** from **Unknown Sources** and allow **access to all files**.
+3. The **One-Tap Installer** downloads the free Fate of the Galaxy data by itself (2.6 GB download, 4.6 GB on the headset) and starts the game. Keep the headset on Wi-Fi until the menu appears. No PC and no FreeSpace 2 needed.
+
+Updating: install a newer APK over the old one. When Fate of the Galaxy has a new release, the app shows **Update** and downloads only the changed parts. Pilots and settings are kept.
+
+### If it does not start
+* **Beep, then back to the home screen after 5-6 s** (seen mostly on Quest 3S): **restart the headset** and open the game again; that fixed it for several players. Also update the headset to the newest Horizon OS and check that **All files access** is on for the app.
+* Check that \`/sdcard/FotG/FotG_R/data\` holds \`tables\`, \`models\` and \`maps\`. If a folder is missing, delete \`/sdcard/FotG\` and let the installer download again.
+* **The ship does not steer in the first mission:** it is a training mission. Steering is switched off until you complete the comms sequence the mission asks for.
 
 ---
 
 ### Controls
-Flight:
+Jet layout (default since 0.3.3): the **right stick** flies the ship (pitch and turn); the **left stick** is the throttle lever (up/down, stays where you leave it) and rolls (left/right). At full throttle, let the left stick come back a little and push it forward again to boost. Prefer the old layout? In flight, hold the left Menu button for a moment and pick **Classic** in the controller setup panel.
 
 | Input | Action |
 |---|---|
-| Left stick | Pitch and turn |
-| Right stick left / right | Roll |
-| Right stick up / down | Throttle (stays where you leave it) |
-| Right stick click | Match target speed |
-| Left stick click (tap / hold 1 s) | Autopilot / warp out (end mission) |
-| Right trigger | Guns |
-| Left trigger | Missiles |
-| Right grip (hold) | Afterburner |
+| Right trigger / left trigger | Guns / missiles |
+| Left stick tap | Link or unlink lasers |
+| Left stick click (hold 1 s) | Jump to hyperspace (end mission) |
+| Right grip tap | S-foils |
+| Right grip (hold) | Comms ring: Ships, Wings, All Fighters, Reinforcements, Rearm; answers 1-9; N key |
+| Left grip (hold) | Ring with missile salvo and laser link |
 | A / B | Target nearest enemy / ship in crosshair |
-| X / Y | Next missile type / next gun type |
-| Left grip + Y | Comms menu |
-| Left grip + left stick click | Look behind |
-| Left grip + right stick click | Chase view on / off |
+| Left Menu tap | Pause menu |
 
 Menus: point with either controller and pull the trigger to click, A is Enter, B or the left Menu button is Escape.`,
-    troubleshooting_notes: 'Beta, tested on Quest 3 only. Deferred lighting is off because it drops the detailed cockpits to about 46 fps. Only the first Rebel mission has been flight-tested so far. If the game does not start, check that /sdcard/FotG/FotG_R/data contains tables, models and maps. On PICO, install with adb and allow storage access.'
+    troubleshooting_notes: "Beta, tested by the author on Quest 3. The One-Tap Installer downloads the free game data on first start (Wi-Fi, about 5 GB free). If it beeps and closes after a few seconds (mostly Quest 3S), restart the headset, update Horizon OS and check All files access. In the first (training) mission, steering stays off until you complete the comms sequence. Deferred lighting is off for frame rate."
   },
   {
     id: '86',
@@ -5404,6 +5403,9 @@ The game renders onto a 4-meter-wide virtual cinema screen floating in full VR a
 ---
 
 ### Step-by-Step Build & Installation
+> [!TIP]
+> **Use a folder path without spaces.** On Windows, a path like \`C:\\Users\\Jane Doe\\...\` makes the build fail even when your game files are fine (reported by a player). Clone into a short path such as \`C:\\jurassic-park-arcade-quest\\\`.
+
 1. Clone the repository on your PC:
    \`git clone https://github.com/Lovecore/jurassic-park-arcade-quest.git\`
    \`cd jurassic-park-arcade-quest\`
@@ -5427,7 +5429,7 @@ The game renders onto a 4-meter-wide virtual cinema screen floating in full VR a
 | Left thumbstick click | Recenter screen position |
 | Right thumbstick up / down | Resize screen (larger / smaller) |
 | Left trigger | Secondary input (grenade / special) |`,
-    troubleshooting_notes: 'Requires building the APK locally on a PC with Android NDK. The game files must be pushed to /sdcard/Android/data/com.jp2015.vr/files/game/ with push_data.sh. The game runs in Free Play mode by default so no coin input is required.'
+    troubleshooting_notes: "Build from a folder whose path has no spaces (for example C:\\jurassic-park-arcade-quest on Windows): a path such as C:\\Users\\Jane Doe\\... makes the build fail even with good game files. Requires building the APK locally on a PC with Android NDK. The game files must be pushed to /sdcard/Android/data/com.jp2015.vr/files/game/ with push_data.sh. The game runs in Free Play mode by default so no coin input is required."
   },
   {
     id: '97',
@@ -5446,11 +5448,11 @@ The game renders onto a 4-meter-wide virtual cinema screen floating in full VR a
     internal_storage_path: '/sdcard/UmbrellaChronicles/',
     base_game_url: 'https://en.wikipedia.org/wiki/Resident_Evil:_The_Umbrella_Chronicles',
     base_game_store: 'Requires your own Wii disc image (NTSC-U, RBUE08)',
-    port_download_url: 'https://github.com/lialan/reuc-vr/releases/download/quest-v0.1.5/UmbrellaChroniclesVR-0.1.5.apk',
+    port_download_url: "https://github.com/lialan/reuc-vr/releases/download/quest-v0.1.6/UmbrellaChroniclesVR-0.1.6.apk",
     port_download_source: 'GitHub Release',
     github_url: 'https://github.com/lialan/reuc-vr',
-    latest_version: 'v0.1.5',
-    last_github_update: '2026-11-10T14:47:47Z',
+    latest_version: "v0.1.6",
+    last_github_update: "2026-11-12T14:24:50Z",
     featured: false,
     installation_guide: `### Overview
 **Resident Evil: The Umbrella Chronicles VR** runs the Wii light-gun shooter natively on Meta Quest 3 as a standalone app: no PC, no streaming, no emulator. The game's PowerPC code was statically recompiled to native code (Lialan's Quest build of the \`reuc-recomp\` project, GPL-3.0). You play on a floating screen and aim with a Touch controller, which stands in for the Wii Remote.
@@ -5458,7 +5460,7 @@ The game renders onto a 4-meter-wide virtual cinema screen floating in full VR a
 **Install type: APK plus your own disc image.** The APK contains no game files. It reads your own North American disc image in place; nothing is unpacked or copied.
 
 > [!WARNING]
-> **Early build (v0.1.5).** Quest 3 only. The frame rate is not yet a steady 60 FPS in heavy scenes. The author has not yet confirmed that a real encrypted disc image loads with a real key on a headset, so expect rough edges. Please report problems to the project's GitHub issues.
+> **Early build (v0.1.6).** Quest 3 only. The frame rate is not yet a steady 60 FPS in heavy scenes. The author has not yet confirmed that a real encrypted disc image loads with a real key on a headset, so expect rough edges. Please report problems to the project's GitHub issues.
 
 ---
 
@@ -5471,10 +5473,12 @@ The game renders onto a 4-meter-wide virtual cinema screen floating in full VR a
 ---
 
 ### Step-by-step installation
-1. Download \`UmbrellaChroniclesVR-0.1.5.apk\` from the GitHub release and install it with \`adb install -r UmbrellaChroniclesVR-0.1.5.apk\`, or drag it onto SideQuest.
+1. Download \`UmbrellaChroniclesVR-0.1.6.apk\` from the GitHub release and install it with \`adb install -r UmbrellaChroniclesVR-0.1.6.apk\`, or drag it onto SideQuest.
 2. Create the folder \`UmbrellaChronicles\` at the top of the headset's storage and copy your image and \`common-key.bin\` into it. Any file name ending in \`.wbfs\` or \`.iso\` works. The app also looks in \`Download\`; keep \`common-key.bin\` in the same folder as the image.
 3. In the headset open **Library → Unknown Sources → Umbrella Chronicles VR**.
 4. On the first start, Android opens the **All files access** screen: turn the switch on for the app, go back, and start the app again.
+
+**Won't start any more after a crash?** Players report that after an in-game crash the app may not open again (it stays on a black screen). Restart the headset first; if it still won't open, reinstall the APK. Version 0.1.6 installs over 0.1.5 and adds Application SpaceWarp and display presets (90 Hz / 120 Hz with space warp, 72 Hz without) on the VR menu's Display page.
 
 If something is missing, the app shows a short message and writes it to \`HOW-TO-ADD-THE-GAME.txt\` in \`/sdcard/Android/data/org.uc.umbrellachronicles.vr/files/\`.
 
@@ -5502,7 +5506,7 @@ The gun hand plays the Wii Remote. Pick it in the VR menu (Gun hand).
 | Left menu button | VR menu |
 
 The VR menu covers sight and laser style, gun hand, dual wield (the other hand plays player 2), screen distance, HUD position, recenter view, and display options such as resolution per eye, foveation, sharpening and glow. Lower the display settings if the frame rate drops.`,
-    troubleshooting_notes: 'Quest 3 only; early build. Needs your own NTSC-U (RBUE08) .wbfs or .iso image plus a 16-byte common-key.bin in the same folder (/sdcard/UmbrellaChronicles/ or Download). Turn on All files access for the app on first launch. If the app closes right away, check that the image is RBUE08 and the key is correct; the app writes details to HOW-TO-ADD-THE-GAME.txt in Android/data/org.uc.umbrellachronicles.vr/files/.'
+    troubleshooting_notes: "Quest 3 only; early build. Needs your own NTSC-U (RBUE08) .wbfs or .iso image plus a 16-byte common-key.bin in the same folder (/sdcard/UmbrellaChronicles/ or Download). Turn on All files access for the app on first launch. If the app closes right away, check that the image is RBUE08 and the key is correct; the app writes details to HOW-TO-ADD-THE-GAME.txt in Android/data/org.uc.umbrellachronicles.vr/files/. If it stops opening after a crash, restart the headset, then reinstall the APK if needed. Music over a black screen at a stage start: press the Meta button once to bring the picture back (known issue)."
   },
   {
     id: '98',
@@ -5667,7 +5671,7 @@ For left-handed play choose Left hand in VR settings. On the Simulation rifle, u
     developer_url: 'https://github.com/mrchrisster',
     short_description: "Sega's arcade Virtua Tennis 3 rebuilt for Quest: stand courtside in the full 3D stadium, or play Classic on a big virtual screen. Built on your PC from your own arcade copy.",
     category: 'decompilation',
-    status: 'in_development',
+    status: "playable_beta",
     cover_image_url: '/covers/virtuatennis3-vr.jpg',
     youtube_video_id: 'HLOx7s2JFiw',
     supported_hardware: ['Quest 3', 'Quest 3S', 'Quest Pro'],
@@ -5679,7 +5683,7 @@ For left-handed play choose Left hand in VR settings. On the Simulation rifle, u
     port_download_url: 'https://github.com/mrchrisster/virtuatennis3-vr',
     port_download_source: 'GitHub Build Script',
     github_url: 'https://github.com/mrchrisster/virtuatennis3-vr',
-    latest_version: 'v0.1.0',
+    latest_version: "v0.2.0",
     last_github_update: '2026-11-14T16:48:04Z',
     featured: false,
     installation_guide: `### Overview
@@ -5687,8 +5691,8 @@ For left-handed play choose Left hand in VR settings. On the Simulation rifle, u
 
 **Install type: built on your own PC, from your own arcade game folder.** There is no APK to download: the app holds code translated from the game, so everyone builds their own. The project ships no game files.
 
-> [!WARNING]
-> **Early, experimental project.** The README says it was built and checked on macOS and not yet confirmed on the headset by the project, although the author's trailer shows it running on a Quest 3. Expect rough edges and report problems on the project's GitHub issues.
+> [!NOTE]
+> **Playable on Quest 3.** The author reports that every court and almost every player have been tested on a Quest 3 with no issues: perfectly playable, with minor bugs. Report problems on the project's GitHub issues.
 
 ---
 
@@ -5730,7 +5734,7 @@ Pull the repository and run the same script again. Settings and saves on the hea
 | Left menu button | Settings panel |
 
 The settings panel switches between Classic and VR, and sets camera height, replays, sky, anti-aliasing, texture filtering, shadows, display rate and resolution per eye. It starts with settings tuned on a Quest 3; lower them on a Quest 3S or Pro if the frame rate drops. Progress saving is on by default (experimental).`,
-    troubleshooting_notes: "Experimental; needs a Mac or Windows PC to build, and your own Virtua Tennis 3 arcade folder (disk0 with vt3_Lindbergh/, shader/ and lib/libCg.so). No APK is distributed. The game files the app reads are copied to /sdcard/VirtuaTennis3/. A dump that requires the cabinet's security dongle check stops at start-up with 'Game Program Not Found'. Damaged player .efo models crash tournaments; replace them from a complete Rev. A or Rev. C copy. Lower the picture settings on a Quest 3S or Pro."
+    troubleshooting_notes: "Playable on Quest 3 (author-tested on every court); needs a Mac or Windows PC to build, and your own Virtua Tennis 3 arcade folder (disk0 with vt3_Lindbergh/, shader/ and lib/libCg.so). No APK is distributed. The game files the app reads are copied to /sdcard/VirtuaTennis3/. A dump that requires the cabinet's security dongle check stops at start-up with 'Game Program Not Found'. Damaged player .efo models crash tournaments; replace them from a complete Rev. A or Rev. C copy. Lower the picture settings on a Quest 3S or Pro."
   },
   {
     id: '101',
@@ -6116,6 +6120,9 @@ Use the right trigger to accelerate, left trigger to brake, left stick to steer,
     installation_guide: `### Overview
 Wario Land 4 VR is an unofficial Quest project that statically recompiles the Game Boy Advance game and presents its layers in stereoscopic depth. It is not an emulator or a first-person VR game.
 
+> [!WARNING]
+> **Known problem: may not start.** Several players on Quest 3 report that the app stays on the three loading dots and never opens (project issue #1, still open, no fix yet). The author's WarioWare: Twisted VR starts on the same headsets. If it hangs for you, report it on the project's GitHub issues with your Horizon OS version.
+
 **Install type: APK plus your own ROM.** The release contains no ROM, graphics, sound or save data.
 
 ### Installation
@@ -6124,7 +6131,7 @@ Wario Land 4 VR is an unofficial Quest project that statically recompiles the Ga
 3. Open **Library → Unknown Sources → Wario Land 4 VR** and select the ROM on first launch. It is checked against SHA-1 \`b9fe05a8080e124b67bce6a623234ee3b518a2c1\` and copied into the app once. No BIOS is needed.
 
 The left Menu button opens options for save states, depth, passthrough or a dark room, and recentering. The release APK does not include the menu logo.`,
-    troubleshooting_notes: "Use your own Wario Land 4 (USA, Europe) GBA ROM with SHA-1 b9fe05a8080e124b67bce6a623234ee3b518a2c1. The release APK does not include the ROM or menu logo."
+    troubleshooting_notes: "Known problem: on some Quest 3 headsets it stays on the three loading dots and never opens (GitHub issue #1, no fix yet). Use your own Wario Land 4 (USA, Europe) GBA ROM with SHA-1 b9fe05a8080e124b67bce6a623234ee3b518a2c1. The release APK does not include the ROM or menu logo."
   },
   {
     id: '109',
@@ -6788,5 +6795,51 @@ Do not share your game files, the Builder's output folder or an exported Quest Z
 
 If the picture has problems, \`zero_copy = 0\` in \`xr.ini\` goes back to the older rendering path.`,
     troubleshooting_notes: null,
+  },
+  {
+    id: '122',
+    slug: "18-wheeler-vr",
+    title: "18 Wheeler VR",
+    developer: "f1nal.b0ss",
+    developer_url: "https://gitlab.com/f1nal.b0ss",
+    short_description: "Sega AM2's 18 Wheeler: American Pro Trucker (Dreamcast) in standalone VR, driven from a 3D truck cab with a live steering wheel. Bring your own USA disc image.",
+    category: "emulator",
+    status: "in_development",
+    cover_image_url: "/covers/18-wheeler-vr.png",
+    youtube_video_id: "HyZ3hFVmHOs",
+    supported_hardware: ["Quest 2", "Quest 3", "Quest 3S"],
+    locomotion_types: ["VR Steering Wheel", "Seated"],
+    has_6dof_controls: true,
+    internal_storage_path: "/sdcard/Download/",
+    base_game_url: "https://en.wikipedia.org/wiki/18_Wheeler:_American_Pro_Trucker",
+    base_game_store: "Requires your own copy (Dreamcast disc image, USA MK-51064, .gdi or .chd)",
+    port_download_url: "https://gitlab.com/api/v4/projects/89319766/packages/generic/18wheeler-vr/0.2.0/18wheeler-vr.apk",
+    port_download_source: "GitLab Releases",
+    github_url: "https://gitlab.com/f1nal.b0ss/18-wheeler-decomp",
+    latest_version: "v0.2.0",
+    last_github_update: "2026-11-22T22:08:17Z",
+    featured: false,
+    installation_guide: `### Overview
+**18 Wheeler VR** puts you in the cab of Sega AM2's **18 Wheeler: American Pro Trucker** (Dreamcast, 2001) on Meta Quest, in standalone VR. It is a Flycast-based port with a reverse-engineered cockpit mode: a 3D truck interior (leather cab, woodgrain dash, CB radio, an air-horn cord to pull), a live 3D steering wheel you drive with the Touch controllers, a wider cockpit field of view and diesel rumble haptics. This listing is release **v0.2.0**.
+
+The project moved from GitHub to GitLab after the author's GitHub account was taken down.
+
+**Install type: APK plus your own disc image.** The project ships no Sega code or game files.
+
+---
+
+### What you need
+1. A Meta Quest 2, 3 or 3S with **Developer Mode** on.
+2. Your own disc image of **18 Wheeler: American Pro Trucker, USA** (\`MK-51064\`), as \`.gdi\` (with its track files) or \`.chd\`.
+
+---
+
+### Step-by-step installation
+1. Download \`18wheeler-vr.apk\` from the [GitLab release](https://gitlab.com/f1nal.b0ss/18-wheeler-decomp/-/releases/v0.2.0) and install it with SideQuest or \`adb install -r 18wheeler-vr.apk\`.
+2. Copy your \`.gdi\` (with all its track files) or \`.chd\` to the headset's \`Download\` folder.
+3. Open **18 Wheeler VR** from **Library → Unknown Sources**. The setup screen finds the game in \`Download\`.
+
+Drive in the first-person cockpit view: steer with the 3D wheel, use the triggers as pedals, and pull the overhead cord for the air horn.`,
+    troubleshooting_notes: "Only the USA disc (MK-51064) is supported. Put the .gdi with all its track files, or a .chd, in Download. Report problems on the project's GitLab issues.",
   }
 ]

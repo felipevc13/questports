@@ -46,8 +46,8 @@ describe('noPcInstall', () => {
     const mapped = Object.keys(PORT_PACKAGE_CONFIGS)
     const yes = mapped.filter(slug => noPcInstall(slug) === 'yes')
     const no = mapped.filter(slug => noPcInstall(slug) === 'no')
-    expect(yes.length).toBe(81)
-    expect(no.length).toBe(20)
+    expect(yes.length).toBe(83)
+    expect(no.length).toBe(19)
     expect(yes.filter(slug => no.includes(slug))).toEqual([])
     for (const slug of mapped) {
       if (PORT_PACKAGE_CONFIGS[slug].installType === 'pc_builder_required') expect(noPcInstall(slug)).toBe('no')

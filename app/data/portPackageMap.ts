@@ -1391,6 +1391,26 @@ export const PORT_PACKAGE_CONFIGS: Record<string, PortPackageConfig> = {
       }
     ]
   },
+  '18-wheeler-vr': {
+    slug: '18-wheeler-vr',
+    packageName: 'com.flycast.emulator.wheeler18',
+    installType: 'apk_and_assets',
+    workflowType: 'emulator_roms',
+    criticalFiles: [],
+    fileGuidance: 'Put your own USA 18 Wheeler: American Pro Trucker disc (MK-51064) in /sdcard/Download/, as a .gdi with all its track files or a .chd. The setup screen finds it there.',
+    targetPath: '/sdcard/Download/',
+    folders: [
+      {
+        id: 'wheeler_disc',
+        name: '18 Wheeler disc image',
+        folderName: 'Download',
+        targetPath: '/sdcard/Download/',
+        required: true,
+        acceptance: 'confirm',
+        description: 'Your own USA disc (MK-51064): .gdi with its track files, or .chd'
+      }
+    ]
+  },
   'hotd2-vr': {
     slug: 'hotd2-vr',
     packageName: 'com.flycast.emulator.vr',
@@ -1935,23 +1955,10 @@ export const PORT_PACKAGE_CONFIGS: Record<string, PortPackageConfig> = {
   'fotg-vr': {
     slug: 'fotg-vr',
     packageName: 'com.bilko.fotgvr',
-    installType: 'apk_and_assets',
-    workflowType: 'pc_assets',
+    installType: 'direct_apk',
+    workflowType: 'direct',
     criticalFiles: [],
-    fileGuidance: 'Put the free Fate of the Galaxy data on the headset so that /sdcard/FotG/FotG_R/data holds tables, models and maps. On a PC, run get_fotg_data.py --push from the FotG-VR repo, or copy the data folder of a Knossos.NET install.',
-    sourceStoreName: 'Other',
-    targetPath: '/sdcard/FotG/FotG_R/',
-    folders: [
-      {
-        id: 'fotg_data',
-        name: 'Game data (FotG_R/data)',
-        folderName: 'data',
-        targetPath: '/sdcard/FotG/FotG_R/data/',
-        required: true,
-        acceptance: 'any-file',
-        description: 'The data folder of Fate of the Galaxy (tables, models, maps).'
-      }
-    ]
+    fileGuidance: 'Nothing to copy. Since 0.3.x the app\'s One-Tap Installer downloads the free Fate of the Galaxy data on first start (2.6 GB, Wi-Fi) into /sdcard/FotG/FotG_R/.'
   },
   'openarena-vr': {
     slug: 'openarena-vr',
