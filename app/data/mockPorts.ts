@@ -40,32 +40,37 @@ export const INITIAL_PORTS: Port[] = [
   {
     "id": "portroyale-gran-turismo-4-vr",
     "slug": "gran-turismo-4-vr",
-    "title": "Gran Turismo 4 VR",
-    "short_description": "Gran Turismo 4 races in head-tracked stereo 3D on Quest.",
-    "developer": "SgtBilko76",
-    "developer_url": "https://github.com/SgtBilko76",
-    "category": "decompilation",
-    "status": "playable_beta",
+    "title": "Gran Turismo 4 VR (GT4 Revisited)",
+    "developer": "matt-pulsipher",
+    "developer_url": "https://github.com/matt-pulsipher",
+    "short_description": "An open-source reimplementation of Gran Turismo 4 with a native Quest build: menus on a large virtual screen and races in stereo 3D from the driver's seat, from your own disc image.",
+    "category": "engine_recreation",
+    "status": "in_development",
     "cover_image_url": "https://questports-media.questports.workers.dev/covers/gran-turismo-4-vr.png",
-    "youtube_video_id": "SxuMwVc_YZw",
+    "youtube_video_id": "QYgQLnDJdIw",
     "supported_hardware": [
-      "Quest 3"
+      "Quest 2",
+      "Quest 3",
+      "Quest 3S",
+      "Quest Pro"
     ],
-    "locomotion_types": [],
+    "locomotion_types": [
+      "Seated"
+    ],
     "has_6dof_controls": false,
-    "internal_storage_path": "/sdcard/GT4HD/",
-    "base_game_url": null,
-    "base_game_store": null,
-    "port_download_url": "https://github.com/SgtBilko76/gt4-vr/releases/download/v0.3.2-beta-online/GT4-Online-VR-0.3.2-beta.apk",
+    "internal_storage_path": "/sdcard/Download/",
+    "base_game_url": "https://en.wikipedia.org/wiki/Gran_Turismo_4",
+    "base_game_store": "Requires your own copy (PlayStation 2 disc image, .iso or .chd)",
+    "port_download_url": "https://github.com/matt-pulsipher/GT4-revisited/releases/download/v0.2.0/gt4r-quest.apk",
     "port_download_source": "GitHub Releases",
-    "github_url": "https://github.com/SgtBilko76/gt4-vr",
-    "latest_version": "v0.3.2-beta",
-    "last_github_update": null,
+    "github_url": "https://github.com/matt-pulsipher/GT4-revisited",
+    "latest_version": "v0.2.0",
+    "last_github_update": "2026-12-08T06:10:59Z",
     "featured": false,
-    "installation_guide": "### Requirements\nQuest 3 tested; Quest 2, 3S and Pro untested. The main download is GT4 Online VR, which requires your own US Gran Turismo 4 v2.00 ISO. The APK does not include game data.\n\n### GT4 Online installation\n1. Sideload GT4-Online-VR-0.3.2-beta.apk.\n2. Copy your US v2.00 ISO to /sdcard/GT4HD/.\n3. Launch from Unknown Sources and grant All files access. Once a race starts, press both sticks to switch to head-tracked VR. Wi-Fi is needed for online races.\n\n### Alternative: GT4 Spec II\nThis is a different APK and requires a different ISO: apply the Spec II 1.10 xDelta patch to your own US NTSC Gran Turismo 4 Online Public Beta disc image, then copy the patched ISO to /sdcard/GT4SpecII/. Do not use the Online APK with the Spec II ISO. Download the separate Spec II APK at https://github.com/SgtBilko76/gt4-vr/releases/tag/v0.3.2-beta-specii. Both apps can be installed side by side.\n\nSource: https://portroyale.online/gt4.html",
-    "troubleshooting_notes": "Only the listed disc versions are supported. The Online and Spec II APKs use different ISO versions and folders."
-  },
-  {
+    "installation_guide": "### Overview\n**GT4 Revisited** is an open-source reimplementation of **Gran Turismo 4**, built on the engine of GT3 Revisited by the same author. It contains no game code or data: everything is read at runtime from a disc image of your own copy. The Quest build, `gt4r-quest.apk`, shows the menus on a large virtual screen in front of you and puts you in the car's seat for races, in stereo 3D. This listing is release **v0.2.0**.\n\nThe project reports the whole game running, with gaps: Arcade, Gran Turismo mode with licenses, events, championships and missions, the garage, shops and saves, 2 Player Battle, the Replay Theater, Photo Travel and Prologue's School Mode.\n\n> [!NOTE]\n> **Early Quest build.** The author's VR notes say the Quest APK builds, but it has not been run on a headset by the project yet. Expect problems, and report them on GitHub.\n\n**Install type: APK plus your own disc image.** No PC tool has to convert anything.\n\n---\n\n### What you need\n1. A Meta Quest 2, 3, 3S or Pro with **Developer Mode** on.\n2. A disc image (`.iso` or `.chd`) made from your own Gran Turismo 4. Supported discs: US `SCUS-97328` v1.01 and v2.00, PAL `SCES-51719` (English, French, German, Italian, Spanish), Japan `SCPS-17001`, Korea, China and Asia releases, and Gran Turismo 4 Prologue.\n\n---\n\n### Step-by-step installation\n1. Install `gt4r-quest.apk` from the [release page](https://github.com/matt-pulsipher/GT4-revisited/releases/tag/v0.2.0) with SideQuest or `adb install gt4r-quest.apk`.\n2. Copy your disc image to the headset, for example into `Download`.\n3. Open **GT4 Revisited** from **Library → Unknown Sources**, choose **Choose a disc image** and pick your image in the file picker. It is remembered for the next launches.\n\nA newer release installs over this one and keeps your saves and settings. The Quest APK has the same app identity as the Android one, so a headset holds one or the other.\n\n### Other builds\nSgtBilko76's **GT4 Online VR** and **GT4 Spec II VR** (Quest 3, head-tracked races) are still listed under **Other builds** on this page. They use different APKs, disc versions and folders.",
+    "troubleshooting_notes": "The Quest build has not been run on a headset by the project yet. Report problems with your headset model on GitHub.",
+    "install_workflow": "emulator_roms"
+  },  {
     "id": "portroyale-crash-bandicoot-launcher",
     "slug": "crash-bandicoot-launcher",
     "title": "Crash Bandicoot Launcher",
@@ -6638,6 +6643,150 @@ Uninstalling removes the app's saves and its game folder. Back up your profile b
 
 ### Known issues
 Occasional physics or collision problems, hand-tracking inaccuracies, some graphical differences from the PC version, and frame drops in demanding surgeries. Report problems on GitHub with screenshots or logs.`,
+    troubleshooting_notes: null,
+  },
+  {
+    id: '119',
+    slug: "m64plus-quest",
+    title: "M64Plus Quest (N64 Emulator)",
+    developer: "maxnau89",
+    developer_url: "https://github.com/maxnau89",
+    short_description: "A Nintendo 64 emulator for Quest, forked from Mupen64Plus-AE: your games on a big movable screen in VR, with netplay and RetroAchievements.",
+    category: "emulator",
+    status: "playable_beta",
+    install_workflow: 'emulator_roms',
+    cover_image_url: "/covers/m64plus-quest.png",
+    youtube_video_id: "mDX8NmMERqs",
+    supported_hardware: ["Quest 3"],
+    locomotion_types: ["Seated"],
+    has_6dof_controls: false,
+    internal_storage_path: "/sdcard/Download/",
+    base_game_url: "https://en.wikipedia.org/wiki/Nintendo_64",
+    base_game_store: "Requires your own N64 ROMs",
+    port_download_url: "https://github.com/maxnau89/mupen64plus-ae-quest/releases/download/v1.2-quest/M64PlusQuest-1.2.apk",
+    port_download_source: "GitHub Releases",
+    github_url: "https://github.com/maxnau89/mupen64plus-ae-quest",
+    latest_version: "v1.2-quest",
+    last_github_update: "2026-09-28T17:54:24Z",
+    featured: false,
+    installation_guide: `### Overview
+**M64Plus Quest** is a fork of the Mupen64Plus-AE Nintendo 64 emulator made for Meta Quest. The library opens as a normal 2D panel; starting a game switches to immersive VR with the game on a large screen you can move and resize, and some games can be played in 3D or immersive mode. It adds netplay (with phones running Mupen64Plus-AE too) and RetroAchievements (softcore). This listing is release **v1.2-quest**.
+
+**Install type: APK plus your own ROMs.** No PC tool has to convert anything.
+
+---
+
+### What you need
+1. A Meta Quest with **Developer Mode** on. Developed and tested on Quest 3; the author expects other Quest models to work, but has not tried them.
+2. Your own N64 ROMs (\`.z64\`, \`.n64\`, \`.v64\`).
+
+---
+
+### Step-by-step installation
+1. Install \`M64PlusQuest-1.2.apk\` from the [release page](https://github.com/maxnau89/mupen64plus-ae-quest/releases/tag/v1.2-quest) with SideQuest or \`adb install -r M64PlusQuest-1.2.apk\`.
+2. Copy your ROMs to the headset: download them in the Quest Browser, or copy them over USB, for example into \`Download\`.
+3. Open **M64Plus Quest** from **Library → Unknown Sources**, choose **Add ROMs** and point it at that folder.
+
+### Playing
+**Hold the Menu button** for the in-game menu: save and load states, screen adjustment, passthrough, speed and exit. **Adjust screen** lets you drag the screen with a grip and resize it with a stick.`,
+    troubleshooting_notes: null,
+  },
+  {
+    id: '120',
+    slug: "splatquest",
+    title: "SplatQuest (Splatoon VR)",
+    developer: "cpstest-tech",
+    developer_url: "https://github.com/cpstest-tech",
+    short_description: "Splatoon (Wii U), statically recompiled to run natively on Quest 3 in first-person VR or on a theater screen. Built on your PC from your own European dump.",
+    category: "decompilation",
+    status: "in_development",
+    cover_image_url: "/covers/splatquest.png",
+    youtube_video_id: "vFi1hlKtDe8",
+    supported_hardware: ["Quest 3", "Quest 3S"],
+    locomotion_types: ["Smooth Locomotion", "Standing"],
+    has_6dof_controls: true,
+    internal_storage_path: "/sdcard/Android/data/com.cpstest.splatquest/",
+    base_game_url: "https://en.wikipedia.org/wiki/Splatoon_(video_game)",
+    base_game_store: "Requires your own Wii U dump (Europe, v16 + update 288)",
+    port_download_url: "https://github.com/cpstest-tech/SplatQuest/releases/tag/v0.1.2",
+    port_download_source: "GitHub Releases",
+    github_url: "https://github.com/cpstest-tech/SplatQuest",
+    latest_version: "v0.1.2",
+    last_github_update: "2026-12-10T22:15:06Z",
+    featured: false,
+    installation_guide: `### Overview
+**SplatQuest** is an unofficial native VR port of **Splatoon** (Wii U) for Meta Quest 3 and 3S. The game's code is statically recompiled to ARM64 and runs on the headset with Vulkan and OpenXR; there is no emulator. It has a first-person mode (your head is the camera, your hand aims and fires, crouching turns you into a squid, the GamePad map is on your wrist), a theater mode on a big virtual screen, and online play on a community server. This listing is release **v0.1.2**.
+
+> [!WARNING]
+> **Work in progress.** Expect glitches, missing effects, stutter and the occasional crash.
+
+**Install type: built on your PC.** The SplatQuest Builder converts your own game dump on your computer and installs it on the headset over USB.
+
+---
+
+### What you need
+1. A **Meta Quest 3 or 3S** with **Developer Mode** on, and a USB cable that carries data.
+2. Your own dump of **Splatoon, European version**: base game **v16** and update **288** (folders \`code\`, \`content\`, \`meta\`). The US and Japanese versions are not supported on Quest.
+3. A Windows 10/11 x64, Linux x86-64 (glibc 2.35+) or macOS 11+ computer with about **35 GB** free, and about 3 GB free on the headset.
+
+---
+
+### Step-by-step installation
+1. Download **SplatQuest Builder** for your computer from the [release page](https://github.com/cpstest-tech/SplatQuest/releases/tag/v0.1.2) and start it.
+2. Select your European base game (v16) and update 288 folders, then choose the language and your player name.
+3. Connect the headset by USB while it is awake, put it on and accept **Allow USB debugging**.
+4. Press **Install**. The Builder recompiles your game, backs up the saves on the headset and copies the files. The first install takes a while.
+5. On the headset, open **Library → Unknown Sources** and start **SplatQuest**.
+
+Hold the left menu button for settings (comfort, aiming, resolution, refresh rate, online account). Runtime updates arrive in the headset; the Builder is only needed again when the recompiler changes.
+
+Do not share your game files, the Builder's output folder or an exported Quest ZIP.`,
+    troubleshooting_notes: "Only the European v16 dump with update 288 works. Report problems with your headset model and the log on GitHub.",
+  },
+  {
+    id: '121',
+    slug: "mario-kart-arcade-gp-vr",
+    title: "Mario Kart Arcade GP VR (QuestGP)",
+    developer: "Trastorillo",
+    developer_url: "https://github.com/Trastorillo",
+    short_description: "Mario Kart Arcade GP 1 and 2 in VR on Quest, from OpenGP's static recompilation of the Triforce arcade games. The APK is built on a Windows PC from your own disc images.",
+    category: "decompilation",
+    status: "playable_beta",
+    cover_image_url: "/covers/mario-kart-arcade-gp-vr.png",
+    youtube_video_id: "KJ-8iBx6gWk",
+    supported_hardware: ["Quest 3"],
+    locomotion_types: ["Seated"],
+    has_6dof_controls: false,
+    internal_storage_path: "/sdcard/Android/data/io.github.opengp.quest/files/ISO/",
+    base_game_url: "https://en.wikipedia.org/wiki/Mario_Kart_Arcade_GP",
+    base_game_store: "Requires your own Triforce disc images (.iso or .gcm)",
+    port_download_url: "https://github.com/Trastorillo/QuestGP/releases/download/v1.4/OpenGP-Quest-1.4-compilador.zip",
+    port_download_source: "GitHub Releases",
+    github_url: "https://github.com/Trastorillo/QuestGP",
+    latest_version: "v1.4",
+    last_github_update: "2026-12-05T10:33:42Z",
+    featured: false,
+    installation_guide: `### Overview
+**QuestGP** (OpenGP Quest) brings **Mario Kart Arcade GP** and **Mario Kart Arcade GP 2** (Namco, Triforce arcade, 2005 and 2007) to Meta Quest in VR. It is built on OpenGP, a static recompilation of the arcade games: the game code is translated ahead of time and runs natively, without an emulator. This listing is release **v1.4**, which renders straight to the headset's memory and adjusts resolution and frame rate to the GPU load.
+
+**Install type: built on your PC.** The release is a Windows build kit, not a ready APK: it builds the APK from your own disc images.
+
+---
+
+### What you need
+1. A Meta Quest 3 with **Developer Mode** on (other models untested).
+2. A Windows PC.
+3. Your own disc images of Mario Kart Arcade GP and/or GP 2 (\`.iso\` or \`.gcm\`).
+
+---
+
+### Step-by-step installation
+1. Download \`OpenGP-Quest-1.4-compilador.zip\` from the [release page](https://github.com/Trastorillo/QuestGP/releases/tag/v1.4) and unzip it.
+2. Put your disc images in its \`ISO\` folder and run \`COMPILAR-APK.bat\`. \`LEEME.txt\` (Spanish) has the details.
+3. Install the APK it builds with SideQuest or \`adb install\`.
+4. Copy your disc image to \`Android/data/io.github.opengp.quest/files/ISO/\` (or \`Download\`) on the headset, then open the app from **Library → Unknown Sources**.
+
+If the picture has problems, \`zero_copy = 0\` in \`xr.ini\` goes back to the older rendering path.`,
     troubleshooting_notes: null,
   }
 ]

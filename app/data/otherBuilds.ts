@@ -27,6 +27,46 @@ export interface OtherBuild {
 }
 
 export const OTHER_BUILDS: Record<string, OtherBuild[]> = {
+  'gran-turismo-4-vr': [
+    {
+      id: 'gt4-online-vr-sgtbilko',
+      title: 'GT4 Online VR (SgtBilko76)',
+      developer: 'SgtBilko76',
+      developerUrl: 'https://github.com/SgtBilko76',
+      repoUrl: 'https://github.com/SgtBilko76/gt4-vr',
+      apkUrl: 'https://github.com/SgtBilko76/gt4-vr/releases/download/v0.3.2-beta-online/GT4-Online-VR-0.3.2-beta.apk',
+      version: 'v0.3.2-beta',
+      releasedOn: '2026-11-13',
+      packageName: 'online.portroyale.gt4hd',
+      hardware: ['Quest 3'],
+      pick: 'The earlier Quest port, tested on Quest 3: head-tracked VR races once a race starts, and online races.',
+      caveat: 'Needs exactly the US Gran Turismo 4 v2.00 ISO. Download and copy by hand; no one-click install.',
+      steps: [
+        'Install the APK with SideQuest or adb. It installs next to GT4 Revisited.',
+        'Copy your US v2.00 ISO to /sdcard/GT4HD/.',
+        'Open it from Unknown Sources and allow All files access. In a race, press both sticks to switch to head-tracked VR.'
+      ]
+    },
+    {
+      id: 'gt4-spec-ii-vr-sgtbilko',
+      title: 'GT4 Spec II VR (SgtBilko76)',
+      developer: 'SgtBilko76',
+      developerUrl: 'https://github.com/SgtBilko76',
+      repoUrl: 'https://github.com/SgtBilko76/gt4-vr',
+      apkUrl: 'https://github.com/SgtBilko76/gt4-vr/releases/download/v0.3.2-beta-specii/GT4-SpecII-VR-0.3.2-beta.apk',
+      version: 'v0.3.2-beta',
+      releasedOn: '2026-11-13',
+      packageName: 'online.portroyale.gt4vr',
+      hardware: ['Quest 3'],
+      pick: 'For the Spec II 1.10 mod of GT4, in VR.',
+      caveat: 'Needs the Spec II 1.10 ISO, patched on a PC from your US Online Public Beta disc image. Not the same ISO as the Online build.',
+      steps: [
+        'Patch your US NTSC Gran Turismo 4 Online Public Beta disc image with the Spec II 1.10 xDelta (https://www.theadmiester.co.uk/specii/install.html).',
+        'Install the APK with SideQuest or adb. It installs next to the other builds.',
+        'Copy the patched ISO to /sdcard/GT4SpecII/ and open the app from Unknown Sources.'
+      ]
+    }
+  ],
   'ocarina-of-time-vr': [
     {
       id: 'shipwright-vr-quest',

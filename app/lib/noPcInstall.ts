@@ -22,7 +22,7 @@ const NO_PC_READY = new Set([
   'armsx2-3d', 'behind-enemy-lines-vr', 'bomberman-hero-vr', 'bugdom-2-vr', 'bugdom-vr', 'carnevil-vr',
   'confidential-mission-vr', 'crisis-zone-vr', 'ctr-turbocharged-vr', 'daytona-usa-vr',
   'death-crimson-ox-vr', 'dirt-dash-vr', 'dolphinxr', 'f-zero-x-vr', 'forsaken-vr', 'futurama-quest',
-  'ghost-squad-evolution-vr', 'goldeneye-vr', 'gran-turismo-3-vr', 'gunblade-ny-vr',
+  'ghost-squad-evolution-vr', 'goldeneye-vr', 'gran-turismo-3-vr', 'gran-turismo-4-vr', 'gunblade-ny-vr',
   'halocequest', 'hotd-vr', 'hotd2-vr', 'hotd4-special-vr', 'hotd4-vr', 'lets-go-jungle-vr',
   'lupin-the-third-vr', 'majoras-mask-vr', 'mario-party-4-partyboard', 'metal-gear-solid-vr',
   'mok-vr', 'mystical-ninja-vr', 'nfl-blitz-2000-vr', 'nfsu-vr', 'nfsu2-vr',
@@ -31,12 +31,12 @@ const NO_PC_READY = new Set([
   'rage-racer-vr', 'rvgl-vr', 'scud-race-vr', 'sega-rally-vr', 'silent-hill-vr', 'sin-and-punishment-vr', 'south-park-vr', 'sm64-coop-dx-vr', 'strikers-quest-mr',
   'supertuxkart-vr', 'survivor2-code-veronica-vr', 'teraburst-vr', 'time-crisis-2-vr',
   'time-crisis-vr', 'twilight-princess-vr', 'urbanterror-vr', 'virtua-cop-2-vr', 'virtua-cop-vr',
-  'bully-vr', 'mareshine-quest', 'redriver-vr-enhanced', 'scp-containment-breach-vr', 'vpinball-vr', 'wario-land-4-vr', 'warioware-twisted-vr', 'wakerquest', 'wave-race-64-vr', 'wc-saga-vr', 'wwf-no-mercy-vr', 'xelee', 'xonotic-vr', 'xrkart-64', 'xwing-revival-vr'
+  'bully-vr', 'm64plus-quest', 'mareshine-quest', 'redriver-vr-enhanced', 'scp-containment-breach-vr', 'vpinball-vr', 'wario-land-4-vr', 'warioware-twisted-vr', 'wakerquest', 'wave-race-64-vr', 'wc-saga-vr', 'wwf-no-mercy-vr', 'xelee', 'xonotic-vr', 'xrkart-64', 'xwing-revival-vr'
 ])
 
 const PC_REQUIRED = new Set([
-  'animal-crossing-vr', 'bioshock-infinite-quest', 'crazy-taxi-vr', 'fotg-vr', 'galaxyquest', 'gta-sa-vr-quest', 'jurassic-park-arcade-vr', 'lunacid-vr', 'magic-carpet-vr',
-  'openxwa-vr', 'outlaws-vr', 'red-dead-redemption-vr', 'starfox-enhanced-vr', 'starship-vr',
+  'animal-crossing-vr', 'bioshock-infinite-quest', 'crazy-taxi-vr', 'fotg-vr', 'galaxyquest', 'gta-sa-vr-quest', 'jurassic-park-arcade-vr', 'lunacid-vr', 'magic-carpet-vr', 'mario-kart-arcade-gp-vr',
+  'openxwa-vr', 'outlaws-vr', 'red-dead-redemption-vr', 'splatquest', 'starfox-enhanced-vr', 'starship-vr',
   'vice-city-vr-quest', 'victory-heat-rally-vr', 'virtuatennis3-vr', 'wipeout-rewrite-vr'
 ])
 

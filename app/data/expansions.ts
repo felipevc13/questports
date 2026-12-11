@@ -238,28 +238,6 @@ export const PORT_EXPANSIONS: Record<string, PortCampaign[]> = {
       storeName: 'Requires your own GOTY copy'
     }
   ],
-  'gran-turismo-4-vr': [
-    {
-      id: 'gt4-online',
-      name: 'GT4 Online VR',
-      badge: 'Separate APK',
-      isBase: true,
-      folder: 'GT4HD',
-      fullPath: '/sdcard/GT4HD/',
-      exampleFiles: 'Gran Turismo 4 US v2.00 ISO',
-      instruction: 'For the Online APK only, copy your US v2.00 ISO here. Select Spec II above if you installed the Spec II APK.'
-    },
-    {
-      id: 'gt4-spec-ii',
-      badge: 'Separate APK',
-      name: 'GT4 Spec II VR',
-      isBase: true,
-      folder: 'GT4SpecII',
-      fullPath: '/sdcard/GT4SpecII/',
-      exampleFiles: 'Spec II 1.10 ISO patched from your US Online Public Beta disc image',
-      instruction: 'For the Spec II APK only, copy your separately patched Spec II 1.10 ISO here. Do not use the Online ISO.'
-    }
-  ],
   'metal-gear-solid-vr': MGS_DISC_LANGUAGES.map(language => ({
     id: language.id,
     name: language.name,
@@ -562,10 +540,16 @@ export function getDefaultFolderInfo(port: Port): {
       instruction: 'Copy your extracted game folder to the headset, then choose it in the app. Download is an example location; an ISO cannot be used directly.'
     },
     'gran-turismo-4-vr': {
-      folder: 'GT4HD',
-      fullPath: '/sdcard/GT4HD/',
-      exampleFiles: 'Gran Turismo 4 US v2.00 ISO',
-      instruction: 'Copy your US v2.00 ISO to GT4HD for the Online APK. The Spec II APK requires its separately patched Online Public Beta ISO in GT4SpecII instead.'
+      folder: 'Download',
+      fullPath: '/sdcard/Download/',
+      exampleFiles: 'Gran Turismo 4 .iso or .chd',
+      instruction: 'Put an image of your own Gran Turismo 4 disc in Download, then choose Choose a disc image in the app'
+    },
+    'm64plus-quest': {
+      folder: 'Download',
+      fullPath: '/sdcard/Download/',
+      exampleFiles: 'Your own N64 ROMs (.z64, .n64, .v64)',
+      instruction: 'Copy your ROMs to the headset, then open Add ROMs in the app and point it at the folder. Download is an example location.'
     },
     'crash-bandicoot-launcher': {
       folder: 'Download',
