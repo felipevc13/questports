@@ -17,7 +17,7 @@
       v-else-if="pcBuilder"
       title="Step 1: Automated PC Builder Required"
       tag="PC Script"
-      body="Due to Rockstar Games copyright, the VR mod cannot be distributed as a pre-compiled APK. An automated PC installer merges the VR injector with your legally purchased Google Play APK and installs it to your Quest via USB."
+      :body="pcBuilderCardBody(slug)"
       :href="downloadUrl || githubUrl || '#'"
       button-label="Open PC Builder & Instructions (GitHub)"
       test-id="app-pc-builder"
@@ -224,6 +224,7 @@ import {
   type InstalledReleaseRecord
 } from '~/lib/installedRelease'
 import { formatPortVersion } from '~/lib/portVersion'
+import { pcBuilderCardBody } from '~/data/portPackageMap'
 import { firstInstalledPackage } from '~/lib/headsetPackages'
 import {
   GAME_FILES_GUIDE_HREF,

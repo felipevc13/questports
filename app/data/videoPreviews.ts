@@ -50,6 +50,9 @@ export const AVAILABLE_VIDEO_PREVIEWS: string[] = [
   'warioware-twisted-vr',
   'bully-vr',
   'vtmb-resource-vr',
+  'm64plus-quest',
+  'splatquest',
+  'mario-kart-arcade-gp-vr',
   'black-vr',
   'borderlands-2-vr-standalone',
   'mareshine-quest',
@@ -833,6 +836,22 @@ export const GAME_VIDEO_PREVIEWS: Record<string, PreviewConfig> = {
   // vtmb-resource-vr (Quest standalone recording, NotAGameAddict)
   'vtmb-resource-vr': { start: '10:21', end: '10:33' },
   '7ybdeXu4RSQ': { start: '10:21', end: '10:33' },
+
+  // gran-turismo-4-vr (GT4 Revisited 0.1.0 trailer by its author, Matthew Pulsipher)
+  'gran-turismo-4-vr': { start: '0:08', end: '0:23' },
+  'QYgQLnDJdIw': { start: '0:08', end: '0:23' },
+
+  // m64plus-quest (M64Plus FZ, the app this fork builds on, on a Quest 2; OneMore1UP)
+  'm64plus-quest': { start: '0:42', end: '0:57' },
+  'mDX8NmMERqs': { start: '0:42', end: '0:57' },
+
+  // splatquest (original Wii U Turf War footage; no Quest recording yet)
+  'splatquest': { start: '4:10', end: '4:25' },
+  'vFi1hlKtDe8': { start: '4:10', end: '4:25' },
+
+  // mario-kart-arcade-gp-vr (original arcade footage, GP 2; no Quest recording yet)
+  'mario-kart-arcade-gp-vr': { start: '7:00', end: '7:14' },
+  'KJ-8iBx6gWk': { start: '7:00', end: '7:14' },
 
   // black-vr (Quest standalone recording by the port author, Bassquake)
   'black-vr': { start: '1:20', end: '1:35' },

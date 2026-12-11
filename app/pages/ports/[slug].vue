@@ -243,7 +243,7 @@
             <span class="text-xs font-bold text-foreground">{{ step2Title }}</span>
           </div>
           <p class="text-xs leading-relaxed text-muted-foreground">
-            {{ port?.slug === 'gran-turismo-4-vr' ? 'Copy the ISO for your installed APK to its matching folder from a PC.' : (languageFolders ? 'Copy one language. English is the USA discs.' : (manualCopyCampaigns.length > 1 ? 'Each campaign has its own folder. Copy the files from a PC.' : 'Copy these files from a PC.')) }}
+            {{ languageFolders ? 'Copy one language. English is the USA discs.' : (manualCopyCampaigns.length > 1 ? 'Each campaign has its own folder. Copy the files from a PC.' : 'Copy these files from a PC.') }}
           </p>
           <div v-if="gameFilesGuidance" data-testid="game-files-guidance" class="space-y-1 rounded border border-border/70 bg-muted/30 p-2.5">
             <p class="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{{ GAME_FILES_ON_PC_LABEL }}</p>
@@ -575,7 +575,7 @@
               <PcPrepCard
                 title="Step 1: Automated PC Builder Required"
                 tag="PC Script"
-                body="Due to Rockstar Games copyright, the VR mod cannot be distributed as a pre-compiled APK. An automated PC installer merges the VR injector with your legally purchased Google Play APK and installs it to your Quest via USB."
+                :body="pcBuilderCardBody(port.slug)"
                 :href="port.port_download_url || port.github_url || '#'"
                 button-label="Open PC Builder & Instructions (GitHub)"
                 test-id="pc-builder-link"
@@ -1024,8 +1024,7 @@
               <div v-if="campaignList.length > 1" class="space-y-1.5 pt-1">
                 <div class="flex items-center justify-between text-[11px]">
                   <span class="text-muted-foreground font-medium flex items-center gap-1">
-                    <template v-if="port?.slug === 'gran-turismo-4-vr'">Select the APK version you installed:</template>
-                    <template v-else-if="languageFolders">Select language:</template>
+                    <template v-if="languageFolders">Select language:</template>
                     <template v-else><span>🎮</span> Select Campaign or Expansion:</template>
                   </span>
                   <span class="text-[10px] text-muted-foreground/80 font-mono">
@@ -1268,7 +1267,7 @@
                   </button>
 
                   <button
-                    v-if="nextUntransferredCampaign && !languageFolders && port?.slug !== 'gran-turismo-4-vr'"
+                    v-if="nextUntransferredCampaign && !languageFolders"
                     @click="selectCampaign(nextUntransferredCampaign.id)"
                     class="px-3 py-1.5 rounded bg-primary text-primary-foreground text-[11px] font-semibold hover:bg-primary/90 transition-colors cursor-pointer flex items-center gap-1 shadow-sm"
                   >
@@ -1673,7 +1672,7 @@ import {
   QUEST_USB_MESSAGES
 } from '~/lib/questUsbMessages'
 import { mockUserAgentFromSearch, unsupportedNoticeForUserAgent } from '~/lib/unsupportedBrowser'
-import { assessCampaignOnQuest, campaignPresenceIsAnyFile, isPortInstalledOnQuest, isSelfContainedSideload, PORT_PACKAGE_CONFIGS } from '~/data/portPackageMap'
+import { assessCampaignOnQuest, campaignPresenceIsAnyFile, isPortInstalledOnQuest, isSelfContainedSideload, PORT_PACKAGE_CONFIGS, pcBuilderCardBody } from '~/data/portPackageMap'
 import { destinationDirForDroppedFile, isCleanQuestDropPath } from '~/lib/dropPaths'
 import { traverseDroppedEntry } from '~/lib/droppedEntries'
 import { formatPortVersion } from '~/lib/portVersion'

@@ -7,6 +7,7 @@ import { getDefaultFolderInfo, getPortCampaigns } from '../app/data/expansions'
 import { refusesOneClickInstall } from '../app/lib/patchOnlyInstall'
 import { readFileSync } from 'node:fs'
 import { SYNC_OVERRIDES } from '../scripts/lib/portSyncTargets.js'
+import { otherBuildsFor } from '../app/data/otherBuilds'
 
 describe('Port Royale preliminary integrations', () => {
   const packages: Record<string, string> = {
@@ -27,19 +28,18 @@ describe('Port Royale preliminary integrations', () => {
       expect(PORT_PACKAGE_CONFIGS[slug]?.folders?.[0]?.acceptance).toBe('confirm')
     }
   })
-  it('does not configure a mismatched GT4 variant installer', () => {
-    expect(PORT_PACKAGE_CONFIGS['gran-turismo-4-vr']).toBeUndefined()
-    expect(PORT_SEARCH_ALIASES['gran-turismo-4-vr']?.length).toBeGreaterThan(0)
+  it('makes GT4 Revisited the one-click build and keeps SgtBilko76 builds as other builds', () => {
+    expect(PORT_PACKAGE_CONFIGS['gran-turismo-4-vr']?.packageName).toBe('org.gt4revisited.gt4r')
+    expect(PORT_SEARCH_ALIASES['gran-turismo-4-vr']).toContain('gt4 revisited')
     const port = INITIAL_PORTS.find(p => p.slug === 'gran-turismo-4-vr')!
-    expect(refusesOneClickInstall(port.slug, port.port_download_url)).toBe(true)
-    expect(port.port_download_url).toContain('v0.3.2-beta-online/GT4-Online')
-    expect(port.installation_guide).toContain('Spec II')
-    expect(port.installation_guide).toContain('Do not use the Online APK with the Spec II ISO')
-    expect(SYNC_OVERRIDES[port.slug]?.skip).toBeTruthy()
+    expect(refusesOneClickInstall(port.slug, port.port_download_url)).toBe(false)
+    expect(port.port_download_url).toBe('https://github.com/matt-pulsipher/GT4-revisited/releases/download/v0.2.0/gt4r-quest.apk')
+    expect(otherBuildsFor('gran-turismo-4-vr').map(b => b.packageName)).toEqual(['online.portroyale.gt4hd', 'online.portroyale.gt4vr'])
+    expect(SYNC_OVERRIDES[port.slug]).toBeUndefined()
   })
   it('keeps six offline rows and migration URLs aligned', () => {
     const sql = readFileSync(new URL('../supabase/migrations/20261126194000_portroyale_six_ports.sql', import.meta.url), 'utf8')
-    for (const slug of [...Object.keys(packages), 'gran-turismo-4-vr']) {
+    for (const slug of Object.keys(packages)) {
       const port = INITIAL_PORTS.find(p => p.slug === slug)
       expect(port, slug).toBeDefined()
       expect(sql).toContain(`'${slug}'`)
@@ -50,17 +50,13 @@ describe('Port Royale preliminary integrations', () => {
     }
     expect(sql).toContain('on conflict (slug) do nothing')
   })
-  it('offers the correct ISO and destination for each separate GT4 APK', () => {
+  it('sends the GT4 disc image to Download, where the in-app picker finds it', () => {
     const gt4 = INITIAL_PORTS.find(p => p.slug === 'gran-turismo-4-vr')!
-    const variants = getPortCampaigns(gt4)
-    expect(variants).toHaveLength(2)
-    expect(variants[0]).toMatchObject({ name: 'GT4 Online VR', fullPath: '/sdcard/GT4HD/', isBase: true })
-    expect(variants[0]!.exampleFiles).toContain('US v2.00')
-    expect(variants[1]).toMatchObject({ name: 'GT4 Spec II VR', fullPath: '/sdcard/GT4SpecII/', isBase: true })
-    expect(variants[1]!.exampleFiles).toContain('Spec II 1.10')
-    expect(variants[1]!.instruction).toContain('Do not use the Online ISO')
+    expect(getPortCampaigns(gt4)).toHaveLength(1)
+    expect(getDefaultFolderInfo(gt4).fullPath).toBe('/sdcard/Download/')
+    expect(getDefaultFolderInfo(gt4).instruction).toContain('Choose a disc image')
     const page = readFileSync(new URL('../app/pages/ports/[slug].vue', import.meta.url), 'utf8')
-    expect(page).toContain('Select the APK version you installed:')
+    expect(page).not.toContain('gran-turismo-4-vr')
   })
   it('does not claim 0 A.D. requires a purchased PC game', () => {
     const page = readFileSync(new URL('../app/pages/ports/[slug].vue', import.meta.url), 'utf8')
@@ -72,9 +68,6 @@ describe('Port Royale preliminary integrations', () => {
       expect(getDefaultFolderInfo(port).fullPath).toBe('/sdcard/Download/')
       expect(getDefaultFolderInfo(port).instruction).not.toContain('Drop the')
     }
-    const gt4 = INITIAL_PORTS.find(p => p.slug === 'gran-turismo-4-vr')!
-    expect(getDefaultFolderInfo(gt4).fullPath).toBe('/sdcard/GT4HD/')
-    expect(getDefaultFolderInfo(gt4).exampleFiles).toContain('US v2.00')
     const port = INITIAL_PORTS.find(p => p.slug === '0ad-vr')!
     expect(getDefaultFolderInfo(port).fullPath).toBe('/sdcard/0AD/data/')
     expect(getDefaultFolderInfo(port).instruction).toContain('drag and drop its data folder')

@@ -7,7 +7,7 @@ import { isOneClickApkAsset, patchOnlyGuideFor, refusesOneClickInstall } from '.
 
 describe('Game-by-Game Automated Verification Suite', () => {
   it('indexes every port in the offline catalog', () => {
-    expect(INITIAL_PORTS.length).toBe(124)
+    expect(INITIAL_PORTS.length).toBe(127)
   })
 
   it('credits WinlatorXR to the WinlatorXR team and the project repo', () => {
@@ -167,10 +167,6 @@ describe('Game-by-Game Automated Verification Suite', () => {
 
       it('has matching package configuration in PORT_PACKAGE_CONFIGS', () => {
         const pkg = PORT_PACKAGE_CONFIGS[port.slug]
-        if (port.slug === 'gran-turismo-4-vr') {
-          expect(pkg).toBeUndefined() // Manual variant selection; never mix Online and Spec II.
-          return
-        }
         expect(pkg, `Missing package config for ${port.slug}`).toBeDefined()
         expect(pkg.packageName).toBeTruthy()
         expect(pkg.packageName).toMatch(/^[a-zA-Z0-9_.]+$/)
@@ -189,10 +185,6 @@ describe('Game-by-Game Automated Verification Suite', () => {
 
       it('properly detects headset installation via isPortInstalledOnQuest', () => {
         const pkg = PORT_PACKAGE_CONFIGS[port.slug]
-        if (port.slug === 'gran-turismo-4-vr') {
-          expect(isPortInstalledOnQuest(port.slug, ['online.portroyale.gt4hd'])).toBe(false)
-          return
-        }
         expect(pkg).toBeDefined()
 
         // Test primary package name detection

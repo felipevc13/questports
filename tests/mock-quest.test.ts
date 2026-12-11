@@ -162,7 +162,7 @@ describe('mock Quest device', () => {
     expect(buildPackageState('absent').packages.some(pkg => pkg.includes('rtcw'))).toBe(false)
     expect(buildPackageState('installed').packages).toContain('com.drbeef.rtcwquest')
     expect(buildPackageState('outdated').versions['com.JackRandolph.IronLungVR']).toBe('0.0.1')
-    expect(INITIAL_PORTS.length - 1).toBe(buildPackageState('installed').packages.filter(pkg => !pkg.startsWith('com.oculus.')).length) // GT4 is intentionally manual.
+    expect(INITIAL_PORTS.length).toBe(buildPackageState('installed').packages.filter(pkg => !pkg.startsWith('com.oculus.')).length)
   })
 })
 
@@ -171,7 +171,7 @@ describe('catalog install card expectations', () => {
 
   it('classifies every catalog game', () => {
     expect(facts).toHaveLength(INITIAL_PORTS.length)
-    expect(facts.filter(fact => fact.installType === 'missing').map(fact => fact.slug)).toEqual(['gran-turismo-4-vr'])
+    expect(facts.filter(fact => fact.installType === 'missing').map(fact => fact.slug)).toEqual([])
   })
 
   it('treats the bundled-data ports as self-contained sideloads', () => {

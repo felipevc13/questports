@@ -3155,6 +3155,69 @@ export const PORT_PACKAGE_CONFIGS: Record<string, PortPackageConfig> = {
     fileGuidance: 'Copy your PC Surgeon Simulator: Experience Reality folder (with SSER.exe and SSER_Data) to the headset, then select that folder in the launcher. It checks 138 files before Launch.',
     sourceStoreName: 'Steam'
   },
+  'gran-turismo-4-vr': {
+    slug: 'gran-turismo-4-vr',
+    packageName: 'org.gt4revisited.gt4r',
+    installType: 'apk_and_assets',
+    workflowType: 'emulator_roms',
+    criticalFiles: [],
+    fileGuidance: 'Copy a disc image of your own Gran Turismo 4 (.iso or .chd) to the headset, for example in /sdcard/Download/, then start GT4 Revisited, choose Choose a disc image and pick it. The app remembers it.',
+    targetPath: '/sdcard/Download/',
+    folders: [
+      {
+        id: 'gt4_disc',
+        name: 'Gran Turismo 4 disc image',
+        folderName: 'Download',
+        targetPath: '/sdcard/Download/',
+        required: true,
+        fileExtensionPattern: '\\.(iso|chd)$',
+        description: 'An .iso or .chd of your own Gran Turismo 4 disc (US SCUS-97328, PAL SCES-51719, Japan, Korea, Asia or Prologue). Pick it in the app.'
+      }
+    ]
+  },
+  'm64plus-quest': {
+    slug: 'm64plus-quest',
+    packageName: 'org.mupen64plusae.v3.quest',
+    installType: 'apk_and_assets',
+    workflowType: 'emulator_roms',
+    criticalFiles: [],
+    fileGuidance: 'Copy your own N64 ROMs to a folder on the headset, for example /sdcard/Download/, then open Add ROMs in the app and point it at that folder.',
+    sourceStoreName: 'Other',
+    targetPath: '/sdcard/Download/',
+    romExtensions: ['.z64', '.n64', '.v64', '.zip'],
+    romDirectories: ['/sdcard/Download/'],
+    folders: [
+      {
+        id: 'n64_roms',
+        name: 'N64 ROMs',
+        folderName: 'Download',
+        targetPath: '/sdcard/Download/',
+        required: true,
+        acceptance: 'confirm',
+        description: 'Your own N64 ROMs (.z64, .n64, .v64). Add the folder with Add ROMs in the app.'
+      }
+    ]
+  },
+  splatquest: {
+    slug: 'splatquest',
+    packageName: 'com.cpstest.splatquest',
+    installType: 'pc_builder_required',
+    workflowType: 'pc_assets',
+    pcToolName: 'SplatQuest Builder (Windows, Linux, macOS)',
+    criticalFiles: [],
+    fileGuidance: 'The SplatQuest Builder on your computer checks your Splatoon dump (Europe, base game v16 and update 288), recompiles it and installs the launcher, the runtime and the game on the headset over USB.',
+    sourceStoreName: 'Nintendo Wii U'
+  },
+  'mario-kart-arcade-gp-vr': {
+    slug: 'mario-kart-arcade-gp-vr',
+    packageName: 'io.github.opengp.quest',
+    installType: 'pc_builder_required',
+    workflowType: 'pc_assets',
+    pcToolName: 'COMPILAR-APK.bat (Windows)',
+    criticalFiles: [],
+    fileGuidance: 'On a Windows PC, put your own Mario Kart Arcade GP / GP 2 disc images in the ISO folder of the release zip and run COMPILAR-APK.bat. It builds the APK; then copy your image to Android/data/io.github.opengp.quest/files/ISO/ or Download on the headset.',
+    sourceStoreName: 'Other'
+  },
   'wario-land-4-vr': {
     slug: 'wario-land-4-vr',
     packageName: 'com.wl4recomp.quest',
@@ -3242,6 +3305,19 @@ export function resolveInstallType(port: any): InstallType {
   if (isDirectApk && !requiresAssets) return 'direct_apk'
   if (isDirectApk && requiresAssets) return 'apk_and_assets'
   return 'pc_builder_required'
+}
+
+const GTA_PC_BUILDER_BODY = 'Due to Rockstar Games copyright, the VR mod cannot be distributed as a pre-compiled APK. An automated PC installer merges the VR injector with your legally purchased Google Play APK and installs it to your Quest via USB.'
+
+/**
+ * What the "PC Builder Required" card says. The GTA ports keep the Rockstar
+ * text (their fileGuidance is about folders); every other builder port uses
+ * its own fileGuidance, so a Splatoon or BioShock card never talks about Rockstar.
+ */
+export function pcBuilderCardBody(slug: string | null | undefined): string {
+  const cfg = slug ? PORT_PACKAGE_CONFIGS[slug] : undefined
+  if (!cfg || slug === 'gta-sa-vr-quest' || slug === 'vice-city-vr-quest') return GTA_PC_BUILDER_BODY
+  return cfg.fileGuidance || 'This port has no ready APK. A tool on your PC builds it from your own copy of the game and installs it on your Quest over USB.'
 }
 
 export function getPortConfig(slug: string): PortPackageConfig | undefined {

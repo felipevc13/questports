@@ -172,10 +172,10 @@ describe('Port Campaigns & Expansions Engine', () => {
       expect(sw?.folder).toBe('sw')
     })
 
-    it('ensures each multi-campaign port has one base, except separate GT4 apps', () => {
+    it('ensures each multi-campaign port has one base', () => {
       for (const [slug, campaigns] of Object.entries(PORT_EXPANSIONS)) {
         const baseCampaigns = campaigns.filter(c => c.isBase)
-        expect(baseCampaigns.length, `${slug} base campaign count`).toBe(slug === 'gran-turismo-4-vr' ? 2 : 1)
+        expect(baseCampaigns.length, `${slug} base campaign count`).toBe(1)
       }
     })
   })
@@ -305,7 +305,7 @@ describe('Port Campaigns & Expansions Engine', () => {
 
   describe('getPortCampaigns cross-validation on all ports', () => {
     it('generates at least one valid campaign for every single port in INITIAL_PORTS', () => {
-      expect(INITIAL_PORTS.length).toBe(124)
+      expect(INITIAL_PORTS.length).toBe(127)
 
       for (const port of INITIAL_PORTS) {
         const campaigns = getPortCampaigns(port)
