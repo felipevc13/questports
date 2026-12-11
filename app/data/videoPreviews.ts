@@ -51,6 +51,7 @@ export const AVAILABLE_VIDEO_PREVIEWS: string[] = [
   'bully-vr',
   'vtmb-resource-vr',
   'm64plus-quest',
+  '18-wheeler-vr',
   'splatquest',
   'mario-kart-arcade-gp-vr',
   'black-vr',
