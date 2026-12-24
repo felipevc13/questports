@@ -171,5 +171,15 @@ export const PORT_SEARCH_ALIASES: Record<string, readonly string[]> = {
   'virtuatennis3-vr': ['virtua tennis', 'virtua tennis 3', 'vt3', 'sega tennis', 'tennis', 'lindbergh', 'sega lindbergh'],
   'bioshock-infinite-quest': ['bioshock', 'bioshock infinite', 'bioshock infinite vr', 'bsi', 'bsi quest', 'columbia', 'irrational games', 'booker dewitt', 'elizabeth'],
   'futurama-quest': ['futurama', 'futurama game', 'futurama the game', 'futurama xbox', 'futurama recomp', 'bender', 'planet express'],
-  'silent-hill-vr': ['silent hill', 'silent hill 1', 'silent hill 1999', 'sh1', 'sh1 vr', 'silent hill ps1', 'konami horror', 'survival horror']
+  'silent-hill-vr': ['silent hill', 'silent hill 1', 'silent hill 1999', 'sh1', 'sh1 vr', 'silent hill ps1', 'konami horror', 'survival horror'],
+  'mafia-vr': ['mafia', 'mafia 1', 'mafia vr', 'the city of lost heaven', 'lost heaven', 'tommy angelo', 'the familia', 'thefamilia', 'illusion softworks'],
+  'timesplitters-2-vr': ['timesplitters', 'timesplitters 2', 'time splitters 2', 'ts2', 'ts2 vr', 'ts2vr', 'free radical', 'split2', 'sergeant cortez'],
+  'stalker-cop-vr': ['stalker', 's.t.a.l.k.e.r.', 'stalker cop', 'call of pripyat', 'stalker call of pripyat', 'pripyat', 'the zone', 'openxray', 'xray engine', 'gsc game world'],
+  'flatout-2-vr': ['flatout', 'flatout 2', 'flat out 2', 'flatout2', 'bugbear', 'destruction derby', 'demolition derby', 'ragdoll'],
+  'miside-vr': ['miside', 'mi side', 'miside vr', 'mitaxr', 'mita xr', 'mita', 'aihasto'],
+  'star-wars-racer-n64-vr': ['star wars racer', 'star wars episode 1 racer', 'star wars episode i racer', 'episode 1 racer', 'podracer', 'podracing', 'pod racer', 'swe1r', 'n64 racer', 'anakin'],
+  'battlefront-1-2-vr': ['battlefront', 'battlefront 2', 'battlefront ii', 'star wars battlefront', 'star wars battlefront 2', 'star wars battlefront ii', 'swbf', 'swbf2', 'openbf', 'clone wars', 'hoth'],
+  'repo-vr': ['repo', 'r.e.p.o.', 'r.e.p.o', 'repo vr', 'repoxr', 'semiwork', 'semibot', 'co-op horror'],
+  'peak-vr': ['peak', 'peak vr', 'peakvr', 'aggro crab', 'landfall', 'climbing', 'mountain climbing', 'co-op climbing'],
+  'lethal-company-vr': ['lethal company', 'lethal company vr', 'lcvr', 'lc vr', 'lethal', 'zeekerss', 'scrap', 'co-op horror']
 }

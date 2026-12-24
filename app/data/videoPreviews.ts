@@ -52,6 +52,16 @@ export const AVAILABLE_VIDEO_PREVIEWS: string[] = [
   'vtmb-resource-vr',
   'm64plus-quest',
   '18-wheeler-vr',
+  'mafia-vr',
+  'timesplitters-2-vr',
+  'stalker-cop-vr',
+  'flatout-2-vr',
+  'miside-vr',
+  'star-wars-racer-n64-vr',
+  'battlefront-1-2-vr',
+  'repo-vr',
+  'peak-vr',
+  'lethal-company-vr',
   'splatquest',
   'mario-kart-arcade-gp-vr',
   'black-vr',
@@ -875,5 +885,45 @@ export const GAME_VIDEO_PREVIEWS: Record<string, PreviewConfig> = {
 
   // surgeon-simulator-vr (Quest 3 recording of this port, EVERYDAY VR Gameplay)
   'surgeon-simulator-vr': { start: '0:53', end: '1:08' },
-  'yQ4_UE1kZTk': { start: '0:53', end: '1:08' }
+  'yQ4_UE1kZTk': { start: '0:53', end: '1:08' },
+
+  // mafia-vr (Quest recording of this port, NotAGameAddict)
+  'mafia-vr': { start: '7:12', end: '7:27' },
+  'CTaIG-TLXQU': { start: '7:12', end: '7:27' },
+
+  // timesplitters-2-vr (Quest recording of this port, NotAGameAddict)
+  'timesplitters-2-vr': { start: '7:18', end: '7:33' },
+  '24HWY3KSzQ8': { start: '7:18', end: '7:33' },
+
+  // stalker-cop-vr (Quest recording of this port, NotAGameAddict)
+  'stalker-cop-vr': { start: '1:52', end: '2:07' },
+  'yuTYcwIKZzk': { start: '1:52', end: '2:07' },
+
+  // flatout-2-vr (Quest recording of this port, NotAGameAddict)
+  'flatout-2-vr': { start: '0:30', end: '0:45' },
+  'i9d1CuZZBIE': { start: '0:30', end: '0:45' },
+
+  // miside-vr (Quest recording of this port, NotAGameAddict)
+  'miside-vr': { start: '13:46', end: '14:01' },
+  'gbd-mDPTyoo': { start: '13:46', end: '14:01' },
+
+  // star-wars-racer-n64-vr (Quest standalone recording of the N64 version, Press start to begin)
+  'star-wars-racer-n64-vr': { start: '7:45', end: '8:00' },
+  'EWRR0f61lsI': { start: '7:45', end: '8:00' },
+
+  // battlefront-1-2-vr (Native Quest recording from Port Royale, the author's project)
+  'battlefront-1-2-vr': { start: '4:16', end: '4:31' },
+  'cWYcW9Vv6Pw': { start: '4:16', end: '4:31' },
+
+  // repo-vr (RepoXR standalone on a Quest 3, EVERYDAY VR Gameplay)
+  'repo-vr': { start: '2:00', end: '2:15' },
+  '1UbvQu4OxRY': { start: '2:00', end: '2:15' },
+
+  // peak-vr (PC VR footage of the PeakVR mod this port is based on, FastLawyer; no Quest recording found)
+  'peak-vr': { start: '22:15', end: '22:30' },
+  'x0ymnQ6F740': { start: '22:15', end: '22:30' },
+
+  // lethal-company-vr (LCVR release trailer by DaXcess (PC VR mod this port is based on); no Quest recording found)
+  'lethal-company-vr': { start: '0:05', end: '0:15' },
+  'm7WGpI4Q8Q0': { start: '0:05', end: '0:15' }
 }
