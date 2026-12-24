@@ -15,6 +15,8 @@ import {
   sendRemoteBroadcast
 } from '../../utils/remoteInstall'
 import { sha256Hex } from '../../utils/analytics'
+import { recordAppInstall } from '../../utils/appInstalls'
+import { isAnalyticsEnabled } from '~/lib/analytics'
 
 /**
  * /api/remote/* for the QuestPorts headset app and the Send to Quest button.
@@ -62,7 +64,11 @@ export default defineEventHandler(async (event) => {
       deviceId,
       requestId
     }),
-    recordAnalytics: row => recordRemoteAnalytics(admin, row)
+    recordAnalytics: row => recordRemoteAnalytics(admin, row),
+    recordInstall: async (slug) => {
+      if (!isAnalyticsEnabled(process.env)) return
+      await recordAppInstall(admin, { slug, ip: clientIp(event), salt: serviceRoleKey, source: 'remote' })
+    }
   })
   setResponseStatus(event, result.status)
   return result.body
