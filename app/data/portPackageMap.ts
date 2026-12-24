@@ -3205,6 +3205,136 @@ export const PORT_PACKAGE_CONFIGS: Record<string, PortPackageConfig> = {
       }
     ]
   },
+  'mafia-vr': {
+    slug: 'mafia-vr',
+    packageName: 'io.github.thefamilia.quest',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: [],
+    fileGuidance: 'Copy your installed Steam Mafia 1.2 folder, or one ZIP of it, to Download. Open Mafia VR, choose the ZIP or folder and wait for the import. Disc images and store installers are not supported.',
+    sourceStoreName: 'Steam',
+    targetPath: '/sdcard/Download/',
+    folders: [{
+      id: 'mafia_files', name: 'Mafia 1.2 game files', folderName: 'Download',
+      targetPath: '/sdcard/Download/', required: true, acceptance: 'confirm',
+      description: 'The installed Steam Mafia folder, or one ZIP of it. You pick it inside the app.'
+    }]
+  },
+  'timesplitters-2-vr': {
+    slug: 'timesplitters-2-vr',
+    packageName: 'org.ts2vr.timesplitters2',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: [],
+    fileGuidance: 'Put your USA Xbox TimeSplitters 2 disc image (.iso) or extracted folder in Download, then pick it in the app. The first start builds the game on the headset. The PAL release is not supported.',
+    sourceStoreName: 'Other',
+    targetPath: '/sdcard/Download/',
+    folders: [{
+      id: 'ts2_disc', name: 'TimeSplitters 2 disc (Xbox, USA)', folderName: 'Download',
+      targetPath: '/sdcard/Download/', required: true, acceptance: 'confirm',
+      description: 'Your USA Xbox .iso, or a folder with the files of the disc.'
+    }]
+  },
+  'stalker-cop-vr': {
+    slug: 'stalker-cop-vr',
+    packageName: 'org.openxray',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: [],
+    fileGuidance: 'Copy your complete Call of Pripyat 1.6.02 folder (classic edition, with fsgame.ltx, resources and levels) to Download, or let the launcher download it from your Steam or GOG library.',
+    sourceStoreName: 'Steam',
+    targetPath: '/sdcard/Download/',
+    folders: [{
+      id: 'stalker_cop_files', name: 'Call of Pripyat game folder', folderName: 'Download',
+      targetPath: '/sdcard/Download/', required: true, acceptance: 'confirm',
+      description: 'The full classic edition folder with fsgame.ltx, resources and levels, or downloaded by the launcher.'
+    }]
+  },
+  'flatout-2-vr': {
+    slug: 'flatout-2-vr',
+    packageName: 'io.github.flatout2.quest',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: [],
+    fileGuidance: 'Copy your FlatOut 2 folder or ZIP (Steam), or the GOG setup_flatout_2_1.0_(26697)-1.bin, to Download. Then pick it in the app and wait for the check.',
+    sourceStoreName: 'Steam',
+    targetPath: '/sdcard/Download/',
+    folders: [{
+      id: 'flatout2_files', name: 'FlatOut 2 game files', folderName: 'Download',
+      targetPath: '/sdcard/Download/', required: true, acceptance: 'confirm',
+      description: 'The Steam or GOG folder, a ZIP of the Steam folder, or the GOG .bin installer file.'
+    }]
+  },
+  'miside-vr': {
+    slug: 'miside-vr',
+    packageName: 'com.miside.quest',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: [],
+    fileGuidance: 'Open MitaXR, allow file access and sign in to the Steam account that owns MiSide; it downloads the files. Or run MitaXR Cache Builder on your PC and copy the whole mitaxr folder to the root of the headset storage.',
+    sourceStoreName: 'Steam',
+    targetPath: '/sdcard/mitaxr/',
+    folders: [{
+      id: 'miside_cache', name: 'MitaXR game cache', folderName: 'mitaxr',
+      targetPath: '/sdcard/mitaxr/', required: true, acceptance: 'confirm',
+      description: 'Downloaded by the app, or made by MitaXR Cache Builder on your PC (Data/Version.txt must exist).'
+    }]
+  },
+  'star-wars-racer-n64-vr': {
+    slug: 'star-wars-racer-n64-vr',
+    packageName: 'net.gameordie.swe1rn64',
+    installType: 'apk_and_assets',
+    workflowType: 'pc_assets',
+    criticalFiles: [],
+    fileGuidance: 'Copy your USA N64 cartridge file (.z64, .n64 or .v64) to Android/data/net.gameordie.swe1rn64/files/, or run Setup.bat from the Quest zip on Windows, which checks and copies it. If USB cannot list Android/data, confirm after you have copied the file.',
+    sourceStoreName: 'Other',
+    targetPath: '/sdcard/Android/data/net.gameordie.swe1rn64/files/',
+    folders: [{
+      id: 'swe1r_rom', name: 'Episode I: Racer cartridge file', folderName: 'files',
+      targetPath: '/sdcard/Android/data/net.gameordie.swe1rn64/files/', required: true, acceptance: 'confirm',
+      description: 'Your USA, first release .z64, .n64 or .v64 file.'
+    }]
+  },
+  'battlefront-1-2-vr': {
+    slug: 'battlefront-1-2-vr',
+    packageName: 'com.bilko.openbfvr',
+    installType: 'pc_builder_required',
+    workflowType: 'pc_assets',
+    pcToolName: 'Install-Battlefront-VR.bat (Windows)',
+    criticalFiles: [],
+    fileGuidance: 'On a Windows PC, put Install-Battlefront-VR.bat in a folder with your own copies of Star Wars Battlefront (2004) and Battlefront II (2005). It builds the game file (about 30 GB free, 15 to 30 minutes), installs the app and copies about 9 GB to the headset over USB.',
+    sourceStoreName: 'Other'
+  },
+  'repo-vr': {
+    slug: 'repo-vr',
+    packageName: 'io.repoxr.quest',
+    installType: 'pc_builder_required',
+    workflowType: 'pc_assets',
+    pcToolName: 'RepoQuestBuilder (Windows, Apple Silicon Mac)',
+    criticalFiles: [],
+    fileGuidance: 'RepoQuestBuilder on your computer finds your Steam copy of R.E.P.O. 0.5.4, builds the app from it and installs it over USB. It needs 16 GB of RAM, about 60 GB free and a free Unity account; the first build takes 1 to 5 hours.',
+    sourceStoreName: 'Steam'
+  },
+  'peak-vr': {
+    slug: 'peak-vr',
+    packageName: 'io.peakvr.quest',
+    installType: 'pc_builder_required',
+    workflowType: 'pc_assets',
+    pcToolName: 'PeakQuestBuilder (Windows, Apple Silicon Mac)',
+    criticalFiles: [],
+    fileGuidance: 'PeakQuestBuilder on your computer finds your Steam copy of PEAK 3.2.0, builds the app, converts the levels and installs everything over USB. It needs 16 GB of RAM, about 80 GB free, 16 GB on the headset and a free Unity account; the first build takes 2 to 5 hours or more.',
+    sourceStoreName: 'Steam'
+  },
+  'lethal-company-vr': {
+    slug: 'lethal-company-vr',
+    packageName: 'io.lcvr.quest',
+    installType: 'pc_builder_required',
+    workflowType: 'pc_assets',
+    pcToolName: 'LCQuestBuilder (Windows)',
+    criticalFiles: [],
+    fileGuidance: 'LCQuestBuilder on a Windows PC finds your Steam copy of Lethal Company, builds the app from it and installs it over USB. It needs 16 GB of RAM, about 60 GB free and a free Unity account; the first build takes one to a few hours.',
+    sourceStoreName: 'Steam'
+  },
   splatquest: {
     slug: 'splatquest',
     packageName: 'com.cpstest.splatquest',
