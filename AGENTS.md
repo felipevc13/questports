@@ -18,6 +18,7 @@ Resumo para o Felipe (o restante deste arquivo está em inglês de propósito: a
 - Reviews dos jogadores: só na tabela densa (coluna Players, "👍 X of Y"), a partir de 5 votos. Não vai no cartão. Migration `20261102140000_port_community_scores.sql` — aplicar no SQL editor depois do merge. Alerta de porte quebrado em `supabase/queries/community_reviews.sql`.
 - Mesmo jogo, outro port: um cartão e uma página por jogo. O port alternativo vai em `app/data/otherBuilds.ts` e aparece como "Other builds" na página do principal. Migration `20261102160000_ocarina_oot_vr_096.sql` (oot-vr para v0.9.6) — aplicar no SQL editor depois do merge.
 - Sync diário de versões: não tem lista para editar, ele lê o `github_url` de cada porte. Porte novo precisa de `github_url` do repo do próprio porte e `port_download_url` apontando para um release desse repo (passo 8 de "Add a port"). Quem fica de fora: `supabase/queries/release_sync_coverage.sql`.
+- Contagem de installs inclui o app do Quest. Migration `20261224180000_count_app_installs.sql` — aplicar no SQL editor depois do merge, antes do deploy, e rodar de novo depois do deploy para pegar o intervalo.
 - Nada de segredo no git. Token da Cloudflare é `CLOUDFLARE_API_TOKEN`.
 
 ---
@@ -149,7 +150,8 @@ Related tables and views:
 
 - `port_verifications` — one headset check. `source` is `manual` (Felipe's form) or `install` (a successful one-click). `result` is `works`, `works_with_issues`, or `doesnt_work`. Public reads `moderation_status = 'approved'` only.
 - `port_verification_summaries` — latest approved row per port and headset. `security_invoker`. An automatic install stored as `works_with_issues` is returned as `works` (`20261009190000_install_not_issues.sql`).
-- `private.port_install_count_rows()` — security definer, `search_path = ''`. Counts distinct devices. Does not return hashes.
+- `port_app_installs` — one row per port and device installed by the QuestPorts app (`app`, `remote`, or the estimated `backfill`). Server only, a counter and never a headset check. Written by `server/utils/appInstalls.ts`.
+- `private.port_install_count_rows()` — security definer, `search_path = ''`. Counts distinct devices over approved WebUSB installs plus `port_app_installs`. Does not return hashes.
 - `port_install_counts` and `ports_install_count(ports)` — what `usePorts.ts` embeds (`ports_install_count(installs, last_install_at)`).
 - `analytics_events` — see below.
 - `site_feedback` — anon insert of feature/bug notes. Not a port table.

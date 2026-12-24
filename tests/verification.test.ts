@@ -400,16 +400,18 @@ describe('install verification endpoint validation', () => {
     expect(parsed.report.result).toBe('works')
   })
 
-  it('rejects unknown slugs, mismatched versions, and failed installs', () => {
+  it('rejects unknown slugs, junk versions, and failed installs', () => {
     expect(parseInstallReport({ ...validBody, slug: 'not-a-port' }, null)).toMatchObject({
       ok: false,
       status: 400,
       error: 'Unknown port'
     })
-    expect(parseInstallReport(validBody, { ...halo, latest_version: 'v1.0.15' })).toMatchObject({
-      ok: false,
-      error: 'Version does not match the catalog'
-    })
+    for (const testedVersion of ['<b>1</b>', 'visit https://spam.example/1', 'broken']) {
+      expect(parseInstallReport({ ...validBody, testedVersion }, halo)).toMatchObject({
+        ok: false,
+        error: 'Invalid version'
+      })
+    }
     expect(parseInstallReport({
       ...validBody,
       checks: { apk_installed: false }
@@ -417,6 +419,14 @@ describe('install verification endpoint validation', () => {
       ok: false,
       error: 'Install did not succeed'
     })
+  })
+
+  it('counts an install from a page that still has the previous version', () => {
+    const parsed = parseInstallReport(validBody, { ...halo, latest_version: 'v1.0.17' })
+    expect(parsed.ok).toBe(true)
+    if (!parsed.ok) return
+    expect(parsed.report.testedVersion).toBe('1.0.16')
+    expect(parseInstallReport(validBody, { ...halo, latest_version: null }).ok).toBe(true)
   })
 
   it('ignores a client-supplied result and records missing game files as a neutral flag', () => {

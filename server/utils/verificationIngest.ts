@@ -11,6 +11,8 @@ import {
 } from '~/lib/verification'
 
 export const INSTALL_REPORTS_PER_HOUR = 8
+/** A version string, not free text: it is shown publicly on the port page. */
+const VERSION_PATTERN = /^(?=.*\d)[A-Za-z0-9][A-Za-z0-9._+() -]*$/
 export const INSTALL_DEDUPE_WINDOW_MS = 12 * 60 * 60 * 1000
 
 export interface CatalogVersionRow {
@@ -148,8 +150,11 @@ export function parseInstallReport(
 
   const testedVersion = typeof record.testedVersion === 'string' ? record.testedVersion.trim() : ''
   if (!testedVersion || testedVersion.length > 80) return fail(400, 'Invalid version')
-  if (!versionsMatch(testedVersion, catalog.latest_version)) {
-    return fail(400, 'Version does not match the catalog')
+  // Port pages are prerendered. After a catalog version bump they still install and
+  // report the previous version until the next deploy. That is a real install, stored
+  // with the version it had, so the badge stays tied to the current one.
+  if (!versionsMatch(testedVersion, catalog.latest_version) && !VERSION_PATTERN.test(testedVersion)) {
+    return fail(400, 'Invalid version')
   }
 
   const headset = canonicalHeadset(typeof record.headsetModel === 'string' ? record.headsetModel : '')

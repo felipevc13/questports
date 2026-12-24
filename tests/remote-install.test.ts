@@ -58,6 +58,7 @@ function harness() {
   const analytics: RemoteAnalyticsRow[] = []
   const nudges: Array<{ deviceId: string; requestId: string }> = []
   let now = new Date('2026-10-27T12:00:00.000Z')
+  const installs: string[] = []
   const deps: RemoteDeps = {
     enabled: true,
     repo: createMemoryRemoteRepository(),
@@ -85,10 +86,14 @@ function harness() {
     },
     recordAnalytics: async (row) => {
       analytics.push(row)
+    },
+    recordInstall: async (slug) => {
+      installs.push(slug)
     }
   }
   return {
     deps,
+    installs,
     analytics,
     nudges,
     advance(ms: number) {
@@ -333,7 +338,7 @@ describe('Send to Quest rules', () => {
 
 describe('Send to Quest API', () => {
   it('pairs, queues from the catalog, and ignores a client APK url', async () => {
-    const { deps, nudges, analytics } = harness()
+    const { deps, nudges, analytics, installs } = harness()
     const session = await pair(deps)
     expect(session.code.body?.code).toBe('K7P-4QX')
     expect(session.claimed.status).toBe(200)
@@ -373,6 +378,7 @@ describe('Send to Quest API', () => {
     expect(updated.status).toBe(200)
     const success = analytics.find(row => row.event === 'install_success')
     expect(success?.props).toMatchObject({ method: 'remote', needs_files: 'true' })
+    expect(installs).toEqual(['lambda1vr'])
     expect(analytics.some(row => row.event === 'remote_status' && row.props?.status === 'installed')).toBe(true)
   })
 

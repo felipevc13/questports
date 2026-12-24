@@ -3,6 +3,7 @@ import { analyticsRequestEvents } from '~/lib/analytics'
 import { clientIp, requestCountryHeader } from '../utils/clientIp'
 import { supabaseAdmin } from '../utils/supabaseAdmin'
 import { analyticsRateLimiter, decideAnalyticsRequest, type AnalyticsInsertRow } from '../utils/analytics'
+import { appInstallSlug, recordAppInstall } from '../utils/appInstalls'
 
 const MAX_BODY_BYTES = 16384
 
@@ -45,6 +46,11 @@ export default defineEventHandler(async (event) => {
       if (rows.length > 0) {
         const admin = supabaseAdmin()
         if (admin) {
+          // Before the event row, so the migration's backfill cutoff never counts it twice.
+          for (const row of rows) {
+            const slug = appInstallSlug(row)
+            if (slug) await recordAppInstall(admin, { slug, ip: shared.ip, salt: shared.serviceRoleKey, source: 'app' })
+          }
           const { error } = await admin.from('analytics_events').insert(rows)
           if (error) console.error('[QuestPorts] Analytics insert failed:', error.message)
         }

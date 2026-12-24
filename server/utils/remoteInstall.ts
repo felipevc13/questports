@@ -199,6 +199,8 @@ export interface RemoteDeps {
   salt: string
   nudge: (deviceId: string, requestId: string) => Promise<void>
   recordAnalytics: (row: RemoteAnalyticsRow) => Promise<void>
+  /** Adds the finished install to the port's public install count. */
+  recordInstall: (slug: string) => Promise<void>
   userAgent: string
   clientIp: string
 }
@@ -600,6 +602,7 @@ async function recordStatus(deps: RemoteDeps, row: RemoteRequestRow, model: stri
     }
   })
   if (row.status !== 'installed') return
+  await deps.recordInstall(row.port_slug)
   await deps.recordAnalytics({
     event: 'install_success',
     path: `/ports/${row.port_slug}`,
